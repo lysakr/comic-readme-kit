@@ -1,34 +1,117 @@
-<p align="center">
-  <img src="./assets/header-spider.svg" alt="Comic README Kit" width="100%" />
-</p>
+&lt;p align=&quot;center&quot;&gt;
+  &lt;img src=&quot;./assets/header-spider.svg&quot; alt=&quot;Comic README Kit&quot; width=&quot;100%&quot; /&gt;
+&lt;/p&gt;
 
-Koleksi aset **SVG polos bergaya komik noir** yang langsung jalan di GitHub README tanpa server eksternal, tanpa JavaScript, tinggal ganti teks & warna langsung di file `.svg`.
+&lt;p align=&quot;center&quot;&gt;
+  &lt;a href=&quot;https://lysakr.github.io/comic-readme-kit/&quot;&gt;
+    &lt;img src=&quot;https://img.shields.io/badge/OPEN_LIVE_GALLERY-INTERACTIVE_PREVIEW-E63946?style=for-the-badge&amp;logo=githubpages&amp;logoColor=F4B942&quot; alt=&quot;Open Live Interactive Gallery&quot; /&gt;
+  &lt;/a&gt;
+&lt;/p&gt;
+
+&lt;p align=&quot;center&quot;&gt;
+  Koleksi aset &lt;b&gt;SVG polos bergaya komik noir&lt;/b&gt; untuk GitHub README—100% lokal, tanpa server eksternal, tinggal ganti teks &amp;amp; warna langsung di file &lt;code&gt;.svg&lt;/code&gt;.
+&lt;/p&gt;
 
 ---
 
-## 1. Template Asset Komik (Polos & Siap Edit)
+## 1. Galeri Template Komik (Polos & Siap Edit)
 
-| Preview | File | Kegunaan | Snippet |
-| :---: | :--- | :--- | :--- |
-| <img src="./assets/cover-banner.svg" alt="cover-banner.svg" height="52" /> | `cover-banner.svg` | Banner judul komik + issue box + speedlines | `<img src="./assets/cover-banner.svg" />` |
-| <img src="./assets/sfx-burst.svg" alt="sfx-burst.svg" height="52" /> | `sfx-burst.svg` | Stempel SFX starburst bergerigi | `<img src="./assets/sfx-burst.svg" />` |
-| <img src="./assets/speech-bubble.svg" alt="speech-bubble.svg" height="52" /> | `speech-bubble.svg` | Balon bicara komik + halftone shadow | `<img src="./assets/speech-bubble.svg" />` |
-| <img src="./assets/shout-bubble.svg" alt="shout-bubble.svg" height="52" /> | `shout-bubble.svg` | Balon teriak tajam untuk highlight | `<img src="./assets/shout-bubble.svg" />` |
-| <img src="./assets/thought-cloud.svg" alt="thought-cloud.svg" height="52" /> | `thought-cloud.svg` | Awan pikiran + gelembung kecil | `<img src="./assets/thought-cloud.svg" />` |
-| <img src="./assets/caption-box.svg" alt="caption-box.svg" height="52" /> | `caption-box.svg` | Kotak narator kuning + arsiran tinta | `<img src="./assets/caption-box.svg" />` |
-| <img src="./assets/panel-strip.svg" alt="panel-strip.svg" height="52" /> | `panel-strip.svg` | Strip 3 panel miring untuk stats | `<img src="./assets/panel-strip.svg" />` |
-| <img src="./assets/power-meter.svg" alt="power-meter.svg" height="52" /> | `power-meter.svg` | Bar skill / power level miring | `<img src="./assets/power-meter.svg" />` |
-| <img src="./assets/action-divider.svg" alt="action-divider.svg" height="52" /> | `action-divider.svg` | Pembatas section petir + speedlines | `<img src="./assets/action-divider.svg" />` |
-| <img src="./assets/comic-cta.svg" alt="comic-cta.svg" height="52" /> | `comic-cta.svg` | Tombol CTA miring + garis gerak | `<img src="./assets/comic-cta.svg" />` |
-| <img src="./assets/comic-barcode.svg" alt="comic-barcode.svg" height="52" /> | `comic-barcode.svg` | Kotak barcode edisi komik open source | `<img src="./assets/comic-barcode.svg" />` |
-| <img src="./assets/status-stamp.svg" alt="status-stamp.svg" height="52" /> | `status-stamp.svg` | Pita status live + spark komik | `<img src="./assets/status-stamp.svg" />` |
-| <img src="./assets/episode-card.svg" alt="episode-card.svg" height="52" /> | `episode-card.svg` | Kartu project bergaya episode komik | `<img src="./assets/episode-card.svg" />` |
-| <img src="./assets/social-strip.svg" alt="social-strip.svg" height="52" /> | `social-strip.svg` | Deretan tombol kontak miring | `<img src="./assets/social-strip.svg" />` |
-| <img src="./assets/roadmap-arc.svg" alt="roadmap-arc.svg" height="52" /> | `roadmap-arc.svg` | Timeline / story arc roadmap | `<img src="./assets/roadmap-arc.svg" />` |
-| <img src="./assets/stack-badges.svg" alt="stack-badges.svg" height="52" /> | `stack-badges.svg` | Cluster badge tech stack komik | `<img src="./assets/stack-badges.svg" />` |
-| <img src="./assets/noir-quote.svg" alt="noir-quote.svg" height="52" /> | `noir-quote.svg` | Kotak kutipan / motto noir | `<img src="./assets/noir-quote.svg" />` |
-| <img src="./assets/to-be-continued.svg" alt="to-be-continued.svg" height="52" /> | `to-be-continued.svg` | Footer klasik panah To Be Continued | `<img src="./assets/to-be-continued.svg" />` |
-| <img src="./assets/comic-terminal.svg" alt="comic-terminal.svg" height="52" /> | `comic-terminal.svg` | Terminal shell komik + efek ketik | `<img src="./assets/comic-terminal.svg" />` |
+> Buka **[Live Interactive Gallery](https://lysakr.github.io/comic-readme-kit/)** untuk copy snippet 1-klik + preview Mode Gelap/Terang. Semua aset template sengaja dibuat **polos** supaya bebas dimodifikasi.
+
+&lt;table&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;center&quot; width=&quot;33%&quot;&gt;
+      &lt;a href=&quot;./assets/cover-banner.svg&quot;&gt;&lt;img src=&quot;./assets/cover-banner.svg&quot; alt=&quot;Cover Banner&quot; width=&quot;240&quot; /&gt;&lt;/a&gt;&lt;br/&gt;
+      &lt;sub&gt;&lt;b&gt;Cover Banner&lt;/b&gt; • &lt;code&gt;cover-banner.svg&lt;/code&gt;&lt;/sub&gt;
+    &lt;/td&gt;
+    &lt;td align=&quot;center&quot; width=&quot;33%&quot;&gt;
+      &lt;a href=&quot;./assets/sfx-burst.svg&quot;&gt;&lt;img src=&quot;./assets/sfx-burst.svg&quot; alt=&quot;SFX Burst&quot; width=&quot;240&quot; /&gt;&lt;/a&gt;&lt;br/&gt;
+      &lt;sub&gt;&lt;b&gt;SFX Burst&lt;/b&gt; • &lt;code&gt;sfx-burst.svg&lt;/code&gt;&lt;/sub&gt;
+    &lt;/td&gt;
+    &lt;td align=&quot;center&quot; width=&quot;33%&quot;&gt;
+      &lt;a href=&quot;./assets/speech-bubble.svg&quot;&gt;&lt;img src=&quot;./assets/speech-bubble.svg&quot; alt=&quot;Speech Bubble&quot; width=&quot;240&quot; /&gt;&lt;/a&gt;&lt;br/&gt;
+      &lt;sub&gt;&lt;b&gt;Speech Bubble&lt;/b&gt; • &lt;code&gt;speech-bubble.svg&lt;/code&gt;&lt;/sub&gt;
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;center&quot; width=&quot;33%&quot;&gt;
+      &lt;a href=&quot;./assets/shout-bubble.svg&quot;&gt;&lt;img src=&quot;./assets/shout-bubble.svg&quot; alt=&quot;Shout Bubble&quot; width=&quot;240&quot; /&gt;&lt;/a&gt;&lt;br/&gt;
+      &lt;sub&gt;&lt;b&gt;Shout Bubble&lt;/b&gt; • &lt;code&gt;shout-bubble.svg&lt;/code&gt;&lt;/sub&gt;
+    &lt;/td&gt;
+    &lt;td align=&quot;center&quot; width=&quot;33%&quot;&gt;
+      &lt;a href=&quot;./assets/thought-cloud.svg&quot;&gt;&lt;img src=&quot;./assets/thought-cloud.svg&quot; alt=&quot;Thought Cloud&quot; width=&quot;240&quot; /&gt;&lt;/a&gt;&lt;br/&gt;
+      &lt;sub&gt;&lt;b&gt;Thought Cloud&lt;/b&gt; • &lt;code&gt;thought-cloud.svg&lt;/code&gt;&lt;/sub&gt;
+    &lt;/td&gt;
+    &lt;td align=&quot;center&quot; width=&quot;33%&quot;&gt;
+      &lt;a href=&quot;./assets/caption-box.svg&quot;&gt;&lt;img src=&quot;./assets/caption-box.svg&quot; alt=&quot;Caption Box&quot; width=&quot;240&quot; /&gt;&lt;/a&gt;&lt;br/&gt;
+      &lt;sub&gt;&lt;b&gt;Caption Box&lt;/b&gt; • &lt;code&gt;caption-box.svg&lt;/code&gt;&lt;/sub&gt;
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;center&quot; width=&quot;33%&quot;&gt;
+      &lt;a href=&quot;./assets/panel-strip.svg&quot;&gt;&lt;img src=&quot;./assets/panel-strip.svg&quot; alt=&quot;3-Panel Strip&quot; width=&quot;240&quot; /&gt;&lt;/a&gt;&lt;br/&gt;
+      &lt;sub&gt;&lt;b&gt;3-Panel Strip&lt;/b&gt; • &lt;code&gt;panel-strip.svg&lt;/code&gt;&lt;/sub&gt;
+    &lt;/td&gt;
+    &lt;td align=&quot;center&quot; width=&quot;33%&quot;&gt;
+      &lt;a href=&quot;./assets/power-meter.svg&quot;&gt;&lt;img src=&quot;./assets/power-meter.svg&quot; alt=&quot;Power Meter&quot; width=&quot;240&quot; /&gt;&lt;/a&gt;&lt;br/&gt;
+      &lt;sub&gt;&lt;b&gt;Power Meter&lt;/b&gt; • &lt;code&gt;power-meter.svg&lt;/code&gt;&lt;/sub&gt;
+    &lt;/td&gt;
+    &lt;td align=&quot;center&quot; width=&quot;33%&quot;&gt;
+      &lt;a href=&quot;./assets/action-divider.svg&quot;&gt;&lt;img src=&quot;./assets/action-divider.svg&quot; alt=&quot;Action Divider&quot; width=&quot;240&quot; /&gt;&lt;/a&gt;&lt;br/&gt;
+      &lt;sub&gt;&lt;b&gt;Action Divider&lt;/b&gt; • &lt;code&gt;action-divider.svg&lt;/code&gt;&lt;/sub&gt;
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;center&quot; width=&quot;33%&quot;&gt;
+      &lt;a href=&quot;./assets/comic-cta.svg&quot;&gt;&lt;img src=&quot;./assets/comic-cta.svg&quot; alt=&quot;Comic CTA&quot; width=&quot;240&quot; /&gt;&lt;/a&gt;&lt;br/&gt;
+      &lt;sub&gt;&lt;b&gt;Comic CTA&lt;/b&gt; • &lt;code&gt;comic-cta.svg&lt;/code&gt;&lt;/sub&gt;
+    &lt;/td&gt;
+    &lt;td align=&quot;center&quot; width=&quot;33%&quot;&gt;
+      &lt;a href=&quot;./assets/comic-barcode.svg&quot;&gt;&lt;img src=&quot;./assets/comic-barcode.svg&quot; alt=&quot;Comic Barcode&quot; width=&quot;240&quot; /&gt;&lt;/a&gt;&lt;br/&gt;
+      &lt;sub&gt;&lt;b&gt;Comic Barcode&lt;/b&gt; • &lt;code&gt;comic-barcode.svg&lt;/code&gt;&lt;/sub&gt;
+    &lt;/td&gt;
+    &lt;td align=&quot;center&quot; width=&quot;33%&quot;&gt;
+      &lt;a href=&quot;./assets/status-stamp.svg&quot;&gt;&lt;img src=&quot;./assets/status-stamp.svg&quot; alt=&quot;Status Stamp&quot; width=&quot;240&quot; /&gt;&lt;/a&gt;&lt;br/&gt;
+      &lt;sub&gt;&lt;b&gt;Status Stamp&lt;/b&gt; • &lt;code&gt;status-stamp.svg&lt;/code&gt;&lt;/sub&gt;
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;center&quot; width=&quot;33%&quot;&gt;
+      &lt;a href=&quot;./assets/episode-card.svg&quot;&gt;&lt;img src=&quot;./assets/episode-card.svg&quot; alt=&quot;Episode Card&quot; width=&quot;240&quot; /&gt;&lt;/a&gt;&lt;br/&gt;
+      &lt;sub&gt;&lt;b&gt;Episode Card&lt;/b&gt; • &lt;code&gt;episode-card.svg&lt;/code&gt;&lt;/sub&gt;
+    &lt;/td&gt;
+    &lt;td align=&quot;center&quot; width=&quot;33%&quot;&gt;
+      &lt;a href=&quot;./assets/social-strip.svg&quot;&gt;&lt;img src=&quot;./assets/social-strip.svg&quot; alt=&quot;Social Strip&quot; width=&quot;240&quot; /&gt;&lt;/a&gt;&lt;br/&gt;
+      &lt;sub&gt;&lt;b&gt;Social Strip&lt;/b&gt; • &lt;code&gt;social-strip.svg&lt;/code&gt;&lt;/sub&gt;
+    &lt;/td&gt;
+    &lt;td align=&quot;center&quot; width=&quot;33%&quot;&gt;
+      &lt;a href=&quot;./assets/roadmap-arc.svg&quot;&gt;&lt;img src=&quot;./assets/roadmap-arc.svg&quot; alt=&quot;Roadmap Arc&quot; width=&quot;240&quot; /&gt;&lt;/a&gt;&lt;br/&gt;
+      &lt;sub&gt;&lt;b&gt;Roadmap Arc&lt;/b&gt; • &lt;code&gt;roadmap-arc.svg&lt;/code&gt;&lt;/sub&gt;
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;center&quot; width=&quot;33%&quot;&gt;
+      &lt;a href=&quot;./assets/stack-badges.svg&quot;&gt;&lt;img src=&quot;./assets/stack-badges.svg&quot; alt=&quot;Stack Badges&quot; width=&quot;240&quot; /&gt;&lt;/a&gt;&lt;br/&gt;
+      &lt;sub&gt;&lt;b&gt;Stack Badges&lt;/b&gt; • &lt;code&gt;stack-badges.svg&lt;/code&gt;&lt;/sub&gt;
+    &lt;/td&gt;
+    &lt;td align=&quot;center&quot; width=&quot;33%&quot;&gt;
+      &lt;a href=&quot;./assets/noir-quote.svg&quot;&gt;&lt;img src=&quot;./assets/noir-quote.svg&quot; alt=&quot;Noir Quote&quot; width=&quot;240&quot; /&gt;&lt;/a&gt;&lt;br/&gt;
+      &lt;sub&gt;&lt;b&gt;Noir Quote&lt;/b&gt; • &lt;code&gt;noir-quote.svg&lt;/code&gt;&lt;/sub&gt;
+    &lt;/td&gt;
+    &lt;td align=&quot;center&quot; width=&quot;33%&quot;&gt;
+      &lt;a href=&quot;./assets/to-be-continued.svg&quot;&gt;&lt;img src=&quot;./assets/to-be-continued.svg&quot; alt=&quot;To Be Continued&quot; width=&quot;240&quot; /&gt;&lt;/a&gt;&lt;br/&gt;
+      &lt;sub&gt;&lt;b&gt;To Be Continued&lt;/b&gt; • &lt;code&gt;to-be-continued.svg&lt;/code&gt;&lt;/sub&gt;
+    &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td align=&quot;center&quot; width=&quot;33%&quot;&gt;
+      &lt;a href=&quot;./assets/comic-terminal.svg&quot;&gt;&lt;img src=&quot;./assets/comic-terminal.svg&quot; alt=&quot;Comic Terminal&quot; width=&quot;240&quot; /&gt;&lt;/a&gt;&lt;br/&gt;
+      &lt;sub&gt;&lt;b&gt;Comic Terminal&lt;/b&gt; • &lt;code&gt;comic-terminal.svg&lt;/code&gt;&lt;/sub&gt;
+    &lt;/td&gt;
+    &lt;td align=&quot;center&quot; width=&quot;33%&quot;&gt;&lt;/td&gt;
+    &lt;td align=&quot;center&quot; width=&quot;33%&quot;&gt;&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;
 
 ## 2. Jenis Font Rekomendasi
 
@@ -42,9 +125,7 @@ Koleksi aset **SVG polos bergaya komik noir** yang langsung jalan di GitHub READ
 
 ## 3. Preset Animasi CSS (GitHub-Safe)
 
-Semua animasi memakai pure CSS `@keyframes` di dalam tag `<style>` SVG sehingga otomatis jalan di GitHub:
-
-| Preset | Efek | Durasi |
+| Preset | Efek | Timing |
 | :--- | :--- | :--- |
 | `stepped-tilt` | Miring patah-patah ala stop-motion komik | `1.8s steps(4) infinite` |
 | `stepped-bounce` | Memantul pendek untuk balon alert | `1.4s steps(3) infinite` |
@@ -54,12 +135,15 @@ Semua animasi memakai pure CSS `@keyframes` di dalam tag `<style>` SVG sehingga 
 
 ## Cara Pakai Cepat
 
-1. Salin file `.svg` yang kamu mau dari folder `assets/` ke repo GitHub kamu.
-2. Buka file `.svg` di editor teks, lalu ubah teks placeholder atau kode warna (`#E63946`, `#F4B942`, `#0E0E14`).
-3. Tempel di `README.md` pakai tag `<img src="./assets/nama-file.svg" alt="Comic Asset" />`.
+1. Salin file `.svg` dari folder `assets/` ke repo kamu (atau ambil snippet dari **[Live Gallery](https://lysakr.github.io/comic-readme-kit/)**).
+2. Edit teks placeholder atau kode warna (`#E63946`, `#F4B942`, `#0E0E14`) langsung di file `.svg`.
+3. Tempel di `README.md`:
+   ```html
+   <img src="./assets/cover-banner.svg" alt="Comic Cover" />
+   ```
 
 ---
 
-<p align="center">
-  Dibuat dengan tinta hitam &amp; jaring laba-laba oleh <a href="https://github.com/krbara">@krbara</a> • Lisensi <a href="./LICENSE">MIT</a>
-</p>
+&lt;p align=&quot;center&quot;&gt;
+  Dibuat oleh &lt;a href=&quot;https://github.com/lysakr&quot;&gt;@lysakr&lt;/a&gt; • &lt;a href=&quot;https://lysakr.github.io/comic-readme-kit/&quot;&gt;Live Gallery&lt;/a&gt; • &lt;a href=&quot;./LICENSE&quot;&gt;MIT License&lt;/a&gt;
+&lt;/p&gt;
