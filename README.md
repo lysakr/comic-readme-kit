@@ -2,13 +2,11 @@
   <img src="./assets/header-spider.svg" alt="Comic README Kit" width="100%" />
 </p>
 
-Koleksi aset **SVG polos bergaya komik noir** yang langsung jalan di GitHub README—tanpa server eksternal, tanpa JavaScript, tinggal ganti teks & warna langsung di file `.svg`.
+Koleksi aset **SVG polos bergaya komik noir** yang langsung jalan di GitHub README tanpa server eksternal, tanpa JavaScript, tinggal ganti teks & warna langsung di file `.svg`.
 
 ---
 
 ## 1. Template Asset Komik (Polos & Siap Edit)
-
-> Semua aset di bawah sengaja dibuat **polos** tanpa maskot supaya bebas kamu modifikasi sesuai identitas repo atau profilmu.
 
 | Preview | File | Kegunaan | Snippet |
 | :---: | :--- | :--- | :--- |
@@ -59,8 +57,6 @@ Semua animasi memakai pure CSS `@keyframes` di dalam tag `<style>` SVG sehingga 
 1. Salin file `.svg` yang kamu mau dari folder `assets/` ke repo GitHub kamu.
 2. Buka file `.svg` di editor teks, lalu ubah teks placeholder atau kode warna (`#E63946`, `#F4B942`, `#0E0E14`).
 3. Tempel di `README.md` pakai tag `<img src="./assets/nama-file.svg" alt="Comic Asset" />`.
-
-> **Live Gallery:** Aktifkan **GitHub Pages** pada branch utama untuk membuka katalog interaktif (`index.html`) lengkap dengan tombol Copy & Mode Gelap/Terang.
 
 ---
 
