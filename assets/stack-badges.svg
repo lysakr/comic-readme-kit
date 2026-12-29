@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 86" role="img" aria-label="Comic Tech Stack Badges">
+                    <!-- Row 1 -->
+                    <polygon points="14,10 116,10 110,38 8,38" fill="#E63946" stroke="#FFFFFF" stroke-width="2" />
+                    <text x="62" y="29" text-anchor="middle" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="13" font-weight="700" font-style="italic">THREE.JS</text>
+                    <polygon points="130,10 242,10 236,38 124,38" fill="#F4B942" stroke="#0B0B10" stroke-width="2" />
+                    <text x="183" y="29" text-anchor="middle" fill="#0B0B10" font-family="Oswald, sans-serif" font-size="13" font-weight="700" font-style="italic">PYTHON</text>
+                    <!-- Row 2 -->
+                    <polygon points="22,48 134,48 128,76 16,76" fill="#0E0E14" stroke="#2EC4B6" stroke-width="2" />
+                    <text x="75" y="67" text-anchor="middle" fill="#2EC4B6" font-family="Oswald, sans-serif" font-size="13" font-weight="700" font-style="italic">JAVASCRIPT</text>
+                    <polygon points="148,48 238,48 232,76 142,76" fill="#FFFFFF" stroke="#0B0B10" stroke-width="2" />
+                    <text x="190" y="67" text-anchor="middle" fill="#0B0B10" font-family="Oswald, sans-serif" font-size="13" font-weight="700" font-style="italic">SVG / CSS</text>
+                  </svg>

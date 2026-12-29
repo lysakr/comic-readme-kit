@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 266" role="img" aria-label="README Cloud Banner Obsidian Ruby dengan Laba-Laba Berjalan">
+  <style>
+    @keyframes crawlTrack { 0% { transform: translateX(30px); } 100% { transform: translateX(850px); } }
+    @keyframes legStepA { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+    @keyframes legStepB { 0%, 100% { transform: rotate(10deg); } 50% { transform: rotate(-10deg); } }
+    @keyframes bodyBob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-1.8px); } }
+    .spider-crawl { animation: crawlTrack 12s linear infinite; }
+    .spider-body-bob { animation: bodyBob 0.34s steps(2) infinite; }
+    .legs-a { transform-box: fill-box; transform-origin: center; animation: legStepA 0.34s steps(2) infinite; }
+    .legs-b { transform-box: fill-box; transform-origin: center; animation: legStepB 0.34s steps(2) infinite; }
+  </style>
+          <defs>
+            <linearGradient id="hdrGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#191526" />
+              <stop offset="52%" stop-color="#0E0D15" />
+              <stop offset="100%" stop-color="#22101A" />
+            </linearGradient>
+            <pattern id="rubyDots" width="9" height="9" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1.45" fill="#E63946" opacity="0.28" />
+            </pattern>
+            <pattern id="goldDots" width="10" height="10" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1.2" fill="#F4B942" opacity="0.22" />
+            </pattern>
+            <path id="cloudBannerPath" d="M 105,46 C 122,12 184,8 214,32 C 244,6 318,4 352,28 C 390,4 476,4 514,28 C 550,4 624,6 654,32 C 686,10 752,14 774,46 C 824,42 862,76 854,118 C 868,154 838,202 788,202 C 764,230 698,234 664,214 C 628,236 554,236 516,216 C 476,238 394,238 356,216 C 318,236 244,236 208,214 C 172,234 108,230 84,200 C 36,200 12,156 26,118 C 16,78 54,42 105,46 Z" />
+            <clipPath id="cloudClip">
+              <use href="#cloudBannerPath" />
+            </clipPath>
+          </defs>
+
+          <!-- Trailing Comic Thought Bubbles -->
+          <circle cx="96" cy="244" r="11" fill="#0E0D15" stroke="#E63946" stroke-width="3" />
+          <circle cx="64" cy="253" r="7" fill="#F4B942" stroke="#0B0B10" stroke-width="2.4" />
+          <circle cx="44" cy="258" r="4" fill="#E63946" stroke="#0B0B10" stroke-width="1.8" />
+
+          <!-- Hard Comic Offset Cloud Shadow -->
+          <use href="#cloudBannerPath" fill="#E63946" transform="translate(8 8)" />
+
+          <!-- Clipped Cloud Interior -->
+          <g clip-path="url(#cloudClip)">
+            <rect width="880" height="266" fill="url(#hdrGrad)" />
+
+            <!-- Translucent Comic Panels & Speedlines inside Cloud -->
+            <polygon points="410,0 625,0 590,185 375,185" fill="url(#goldDots)" stroke="#F4B942" stroke-opacity="0.24" stroke-width="2" />
+            <polygon points="638,0 880,0 880,185 602,185" fill="url(#rubyDots)" stroke="#E63946" stroke-opacity="0.32" stroke-width="2" />
+            <g stroke="#F4B942" stroke-opacity="0.22" stroke-width="1.5">
+              <line x1="860" y1="115" x2="555" y2="28" />
+              <line x1="860" y1="115" x2="530" y2="82" />
+              <line x1="860" y1="115" x2="545" y2="142" />
+              <line x1="860" y1="115" x2="600" y2="180" />
+            </g>
+            <text x="605" y="152" fill="#E63946" opacity="0.16" font-family="Oswald, sans-serif" font-size="92" font-weight="700" font-style="italic" letter-spacing="3">NOIR</text>
+
+            <!-- Crisp Corner Web (README Signature Only) -->
+            <g stroke="#FFFFFF" fill="none" opacity="0.58">
+              <line x1="852" y1="42" x2="690" y2="42" stroke-width="1.4" />
+              <line x1="852" y1="42" x2="714" y2="94" stroke-width="1.4" />
+              <line x1="852" y1="42" x2="754" y2="146" stroke-width="1.4" />
+              <line x1="852" y1="42" x2="808" y2="184" stroke-width="1.4" />
+              <path d="M808,42 Q814,60 828,74 Q839,82 852,85" stroke-width="1.2" />
+              <path d="M762,42 Q772,78 800,104 Q826,126 852,132" stroke-width="1.2" />
+              <path d="M716,42 Q732,96 772,134 Q810,166 852,176" stroke-width="1.15" stroke-dasharray="4 3" />
+            </g>
+            <circle cx="800" cy="104" r="3.2" fill="#E63946" />
+            <circle cx="762" cy="56" r="2.2" fill="#F4B942" />
+
+            <!-- Issue Badge (Safe Left Margin x=106) -->
+            <rect x="106" y="48" width="134" height="24" fill="#E63946" stroke="#F4B942" stroke-width="1.8" />
+            <text x="173" y="64" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8">ISSUE #01 • NOIR</text>
+
+            <!-- Title & Short Subtitle (Safe Left Margin x=106) -->
+            <text x="106" y="120" fill="#FFFFFF" font-family="Bricolage Grotesque, sans-serif" font-size="44" font-weight="800" letter-spacing="-1">COMIC README KIT</text>
+            <text x="106" y="146" fill="#DDD8E8" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">
+              Kumpulan aset SVG bergaya komik polos siap edit, panduan font, &amp; preset animasi CSS.
+            </text>
+
+            <!-- Walking Spider Track inside Cloud -->
+            <line x1="20" y1="180" x2="860" y2="180" stroke="#E63946" stroke-width="2.6" />
+            <!-- Safe bottom caption well inside cloud scallops (x=124, y=202) -->
+            <text x="124" y="202" fill="#F4B942" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="0.6">BEN-DAY HALFTONE • SPEEDLINES • 100% LOKAL SVG</text>
+
+            <!-- Walking Spider (README Signature Only) -->
+            <g class="spider-crawl">
+              <g transform="translate(0 170)">
+                <g class="spider-body-bob">
+                  <g class="legs-a" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9,2 L17,-5 L22,9" />
+                    <path d="M2,2 L5,-6 L9,9" />
+                    <path d="M-8,2 L-14,-5 L-18,9" />
+                    <path d="M-2,2 L-5,-5 L-8,9" />
+                  </g>
+                  <g class="legs-b" fill="none" stroke="#F4B942" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6,3 L12,-4 L16,9" />
+                    <path d="M-1,3 L1,-4 L3,9" />
+                    <path d="M-6,3 L-10,-4 L-13,9" />
+                    <path d="M-11,2 L-18,-3 L-22,9" />
+                  </g>
+                  <ellipse cx="-8" cy="-1" rx="9.2" ry="6.6" fill="#0B0B10" stroke="#FFFFFF" stroke-width="1.4" />
+                  <polygon points="-11,-1 -7,-3.8 -3,-1 -7,1.8" fill="#E63946" />
+                  <circle cx="5.2" cy="-1" r="5.2" fill="#0B0B10" stroke="#FFFFFF" stroke-width="1.4" />
+                  <circle cx="8.2" cy="-2.4" r="1.6" fill="#E63946" />
+                  <circle cx="7.5" cy="0.8" r="1.1" fill="#F4B942" />
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- Crisp Comic Ink Cloud Outline -->
+          <use href="#cloudBannerPath" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round" />
+          <use href="#cloudBannerPath" fill="none" stroke="#0B0B10" stroke-width="1.4" stroke-linejoin="round" />
+        </svg>

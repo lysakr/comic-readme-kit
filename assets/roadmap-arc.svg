@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 84" role="img" aria-label="Comic Story Arc Roadmap">
+                  <line x1="24" y1="36" x2="232" y2="36" stroke="#F4B942" stroke-width="3" stroke-dasharray="6 4" />
+                  <!-- Node 1 -->
+                  <rect x="10" y="18" width="60" height="36" fill="#0E0E14" stroke="#FFFFFF" stroke-width="2" />
+                  <text x="40" y="34" text-anchor="middle" fill="#F4B942" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">ARC 01</text>
+                  <text x="40" y="47" text-anchor="middle" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="11" font-weight="700">LEARN</text>
+                  <!-- Node 2 -->
+                  <rect x="98" y="18" width="60" height="36" fill="#E63946" stroke="#FFFFFF" stroke-width="2" />
+                  <text x="128" y="34" text-anchor="middle" fill="#F4B942" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">ARC 02</text>
+                  <text x="128" y="47" text-anchor="middle" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="11" font-weight="700">BUILD</text>
+                  <!-- Node 3 -->
+                  <rect x="186" y="18" width="60" height="36" fill="#F4B942" stroke="#0B0B10" stroke-width="2" />
+                  <text x="216" y="34" text-anchor="middle" fill="#0B0B10" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">ARC 03</text>
+                  <text x="216" y="47" text-anchor="middle" fill="#E63946" font-family="Oswald, sans-serif" font-size="11" font-weight="700">SHIP!</text>
+                  <text x="128" y="72" text-anchor="middle" fill="#BEB9CA" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">TIMELINE / ROADMAP — EDITABLE</text>
+                </svg>

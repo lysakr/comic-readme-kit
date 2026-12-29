@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 70" role="img" aria-label="Comic Social Strip">
+                    <!-- Button 1 -->
+                    <polygon points="10,14 84,14 76,52 2,52" fill="#F4B942" transform="translate(3 3)" />
+                    <polygon points="10,14 84,14 76,52 2,52" fill="#0E0E14" stroke="#FFFFFF" stroke-width="2" />
+                    <text x="43" y="38" text-anchor="middle" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="13" font-weight="700" font-style="italic">GITHUB</text>
+                    <!-- Button 2 -->
+                    <polygon points="94,14 168,14 160,52 86,52" fill="#FFFFFF" transform="translate(3 3)" />
+                    <polygon points="94,14 168,14 160,52 86,52" fill="#E63946" stroke="#0B0B10" stroke-width="2" />
+                    <text x="127" y="38" text-anchor="middle" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="13" font-weight="700" font-style="italic">LINKEDIN</text>
+                    <!-- Button 3 -->
+                    <polygon points="178,14 250,14 242,52 170,52" fill="#E63946" transform="translate(3 3)" />
+                    <polygon points="178,14 250,14 242,52 170,52" fill="#F4B942" stroke="#0B0B10" stroke-width="2" />
+                    <text x="210" y="38" text-anchor="middle" fill="#0B0B10" font-family="Oswald, sans-serif" font-size="13" font-weight="700" font-style="italic">WEB</text>
+                  </svg>

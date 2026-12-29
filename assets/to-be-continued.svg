@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 76" role="img" aria-label="To Be Continued Comic Footer">
+                    <!-- Classic Arrow Banner Shadow -->
+                    <polygon points="8,38 42,14 42,26 244,26 236,52 42,52 42,64" fill="#E63946" transform="translate(4 4)" />
+                    <!-- Main Arrow Banner -->
+                    <polygon points="8,38 42,14 42,26 244,26 236,52 42,52 42,64" fill="#F4B942" stroke="#0B0B10" stroke-width="2.6" stroke-linejoin="miter" />
+                    <text x="138" y="44" text-anchor="middle" fill="#0B0B10" font-family="Oswald, sans-serif" font-size="16" font-weight="700" font-style="italic" letter-spacing="0.8">TO BE CONTINUED...</text>
+                  </svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 122" role="img" aria-label="Comic Thought Cloud">
+                  <circle cx="52" cy="109" r="5" fill="#F4B942" stroke="#0B0B10" stroke-width="2.2" />
+                  <circle cx="68" cy="96" r="7.5" fill="#FFFFFF" stroke="#0B0B10" stroke-width="2.4" />
+                  <path d="M62,78 C42,78 30,66 34,52 C24,42 32,22 52,24 C60,10 86,8 100,18 C114,6 146,8 158,20 C176,12 202,20 204,38 C222,42 224,66 206,74 C202,86 180,90 166,82 C152,92 126,90 114,82 C98,90 74,88 62,78 Z" fill="#F4B942" transform="translate(4 4)" />
+                  <path d="M62,78 C42,78 30,66 34,52 C24,42 32,22 52,24 C60,10 86,8 100,18 C114,6 146,8 158,20 C176,12 202,20 204,38 C222,42 224,66 206,74 C202,86 180,90 166,82 C152,92 126,90 114,82 C98,90 74,88 62,78 Z" fill="#FFFFFF" stroke="#0B0B10" stroke-width="2.8" stroke-linejoin="round" />
+                  <text x="124" y="47" text-anchor="middle" fill="#0B0B10" font-family="Bricolage Grotesque, sans-serif" font-size="12.5" font-weight="800">CURRENTLY BUILDING</text>
+                  <text x="124" y="64" text-anchor="middle" fill="#4A4854" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="600">Something cool in 2026...</text>
+                </svg>

@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comic README Kit — Noir Graphic Novel Edition</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Fraunces:opsz,wght@9..144,700&family=JetBrains+Mono:wght@500;700&family=Oswald:wght@600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0D0C12;
+      --surface: rgba(20, 19, 28, 0.84);
+      --bar: rgba(28, 27, 39, 0.94);
+      --ink: #FAF8F5;
+      --ink-soft: #BEB9CA;
+      --border: #423E56;
+      --shadow: #050508;
+      --dot: rgba(244, 185, 66, 0.11);
+      --wm-panel: rgba(244, 185, 66, 0.20);
+      --wm-line: rgba(255, 255, 255, 0.15);
+      --wm-ruby: rgba(230, 57, 70, 0.26);
+      --wm-gold: rgba(244, 185, 66, 0.24);
+      --wm-fill: rgba(230, 57, 70, 0.08);
+      --ruby: #E63946;
+      --gold: #F4B942;
+      --gold-text: #F4B942;
+      --teal: #2EC4B6;
+    }
+    html.light-mode {
+      --bg: #F3EDE2;
+      --surface: rgba(255, 253, 248, 0.86);
+      --bar: rgba(236, 228, 213, 0.94);
+      --ink: #111016;
+      --ink-soft: #4F4B58;
+      --border: #181620;
+      --shadow: #181620;
+      --dot: rgba(17, 16, 22, 0.09);
+      --wm-panel: rgba(17, 16, 22, 0.18);
+      --wm-line: rgba(17, 16, 22, 0.14);
+      --wm-ruby: rgba(196, 36, 48, 0.24);
+      --wm-gold: rgba(168, 114, 16, 0.26);
+      --wm-fill: rgba(196, 36, 48, 0.07);
+      --gold-text: #9C6908;
+    }
+    * { box-sizing: border-box; }
+    body {
+      position: relative;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(230, 57, 70, 0.14), transparent 44%),
+        radial-gradient(circle at 86% 78%, rgba(244, 185, 66, 0.12), transparent 46%),
+        radial-gradient(var(--dot) 1.35px, transparent 1.35px);
+      background-size: 100% 100%, 100% 100%, 16px 16px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      overflow-x: hidden;
+    }
+    .comic-bg-layer {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .page-content {
+      position: relative;
+      z-index: 1;
+    }
+    .f-display { font-family: 'Bricolage Grotesque', sans-serif; }
+    .f-serif { font-family: 'Fraunces', serif; }
+    .f-condensed { font-family: 'Oswald', sans-serif; }
+    .f-sans { font-family: 'Space Grotesk', sans-serif; }
+    .f-mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Diverse Comic Panel Containers */
+    .c-wrap {
+      filter: drop-shadow(5px 5px 0 var(--shadow));
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .c-wrap:hover {
+      transform: translate(-2px, -2px);
+      filter: drop-shadow(7px 7px 0 var(--shadow));
+    }
+    .c-outer {
+      background: var(--border);
+      padding: 2.5px;
+      height: 100%;
+      transition: background-color 0.15s ease;
+    }
+    .c-wrap:hover .c-outer {
+      background: var(--ruby);
+    }
+    .c-inner {
+      background: var(--surface);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .shape-slant-l .c-outer,
+    .shape-slant-l .c-inner {
+      clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    }
+    .shape-slant-r .c-outer,
+    .shape-slant-r .c-inner {
+      clip-path: polygon(0% 0%, calc(100% - 10px) 0%, 100% 100%, 10px 100%);
+    }
+    .shape-chamfer .c-outer,
+    .shape-chamfer .c-inner {
+      clip-path: polygon(18px 0%, calc(100% - 18px) 0%, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0% calc(100% - 18px), 0% 18px);
+    }
+    .shape-speech {
+      padding-bottom: 14px;
+    }
+    .shape-speech .c-outer,
+    .shape-speech .c-inner {
+      clip-path: polygon(0% 0%, 100% 0%, 100% calc(100% - 16px), 78px calc(100% - 16px), 44px 100%, 50px calc(100% - 16px), 0% calc(100% - 16px));
+    }
+    .shape-speech .c-body {
+      padding-bottom: 24px;
+    }
+    .shape-tilt-cut .c-outer,
+    .shape-tilt-cut .c-inner {
+      clip-path: polygon(0% 8px, 100% 0%, calc(100% - 6px) calc(100% - 8px), 6px 100%);
+    }
+    .shape-ticket .c-outer,
+    .shape-ticket .c-inner {
+      clip-path: polygon(0% 12px, 12px 12px, 12px 0%, calc(100% - 12px) 0%, calc(100% - 12px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 12px), 0% calc(100% - 12px));
+    }
+
+    .shape-cloud-card {
+      position: relative;
+      padding-bottom: 14px;
+    }
+    .cloud-shell {
+      position: relative;
+      height: 100%;
+      background: var(--surface);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border: 2.8px solid var(--border);
+      border-radius: 36px 46px 38px 44px / 28px 34px 30px 36px;
+      box-shadow: 5px 5px 0 var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .shape-cloud-card:hover .cloud-shell {
+      border-color: var(--ruby);
+      transform: translate(-2px, -2px);
+    }
+    .cloud-dot-1, .cloud-dot-2 {
+      position: absolute;
+      border-radius: 9999px;
+      background: var(--surface);
+      border: 2.4px solid var(--border);
+      box-shadow: 2px 2px 0 var(--shadow);
+      pointer-events: none;
+    }
+    .cloud-dot-1 { width: 14px; height: 14px; left: 36px; bottom: 2px; }
+    .cloud-dot-2 { width: 9px; height: 9px; left: 22px; bottom: -5px; background: var(--gold); }
+
+    .noir-bar {
+      background: var(--bar);
+      border-bottom: 2px solid var(--border);
+      color: var(--ink);
+    }
+    .noir-btn {
+      border: 2px solid var(--gold);
+      box-shadow: 3px 3px 0 var(--shadow);
+      border-radius: 5px;
+      font-weight: 700;
+      background: var(--ruby);
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .noir-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--shadow); }
+    .noir-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--shadow); }
+    .noir-pill {
+      border: 1.5px solid var(--border);
+      box-shadow: 2px 2px 0 var(--shadow);
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .noir-pill:hover { border-color: var(--gold); color: var(--gold-text); }
+    .noir-pill:active { transform: translate(1.5px, 1.5px); box-shadow: none; }
+
+    /* Walking Spider (README Cloud Banner only) */
+    @keyframes crawlTrack {
+      0% { transform: translateX(30px); }
+      100% { transform: translateX(850px); }
+    }
+    @keyframes legStepA {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(10deg); }
+    }
+    @keyframes legStepB {
+      0%, 100% { transform: rotate(10deg); }
+      50% { transform: rotate(-10deg); }
+    }
+    @keyframes bodyBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-1.8px); }
+    }
+    .spider-crawl { animation: crawlTrack 12s linear infinite; }
+    .spider-body-bob { animation: bodyBob 0.34s steps(2) infinite; }
+    .legs-a { transform-box: fill-box; transform-origin: center; animation: legStepA 0.34s steps(2) infinite; }
+    .legs-b { transform-box: fill-box; transform-origin: center; animation: legStepB 0.34s steps(2) infinite; }
+
+    /* Comic Template Animations (Pure CSS @keyframes) */
+    @keyframes animTilt { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+    @keyframes animSwing { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+    @keyframes animBounce { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4.5px); } }
+    @keyframes animPop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+    @keyframes animType { 0% { width: 0; } 48%, 84% { width: 74px; } 100% { width: 0; } }
+    @keyframes animBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes animPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(1.28); } }
+    @keyframes animSlideArrow { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(5px); } }
+    @keyframes animBarSeg { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+    @keyframes vu1 { 0%, 100% { height: 12px; y: 44px; } 50% { height: 36px; y: 20px; } }
+    @keyframes vu2 { 0%, 100% { height: 32px; y: 24px; } 50% { height: 14px; y: 42px; } }
+    @keyframes vu3 { 0%, 100% { height: 18px; y: 38px; } 50% { height: 40px; y: 16px; } }
+    @keyframes vu4 { 0%, 100% { height: 34px; y: 22px; } 50% { height: 16px; y: 40px; } }
+
+    .t-tilt { transform-box: fill-box; transform-origin: center; animation: animTilt 1.8s steps(4) infinite; }
+    .t-swing { transform-box: fill-box; transform-origin: top center; animation: animSwing 2.2s steps(4) infinite; }
+    .t-bounce { animation: animBounce 1.4s steps(3) infinite; }
+    .t-pop { transform-box: fill-box; transform-origin: center; animation: animPop 1.6s steps(3) infinite; }
+    .t-type { overflow: hidden; white-space: nowrap; animation: animType 4s steps(14) infinite; }
+    .t-cursor { animation: animBlink 0.85s steps(1) infinite; }
+    .t-pulse { transform-box: fill-box; transform-origin: center; animation: animPulse 1.3s steps(3) infinite; }
+    .t-arrow { animation: animSlideArrow 1.1s steps(3) infinite; }
+    .t-seg { animation: animBarSeg 1.2s steps(2) infinite; }
+    .t-vu1 { animation: vu1 0.9s steps(4) infinite; }
+    .t-vu2 { animation: vu2 0.78s steps(4) infinite; }
+    .t-vu3 { animation: vu3 1s steps(4) infinite; }
+    .t-vu4 { animation: vu4 0.85s steps(4) infinite; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 50;
+      border: 2px solid var(--gold);
+      background: #13131A;
+      color: #FFFFFF;
+      box-shadow: 4px 4px 0 #000000;
+      border-radius: 5px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body class="min-h-screen px-3 py-5 sm:px-6">
+
+  <!-- Elegant Translucent Comic-Book Page Background -->
+  <svg class="comic-bg-layer" viewBox="0 0 1200 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="bgHalftoneRuby" width="11" height="11" patternUnits="userSpaceOnUse">
+        <circle cx="3" cy="3" r="2" fill="var(--wm-ruby)" />
+      </pattern>
+      <pattern id="bgHalftoneGold" width="12" height="12" patternUnits="userSpaceOnUse">
+        <circle cx="3" cy="3" r="1.8" fill="var(--wm-gold)" />
+      </pattern>
+      <pattern id="bgHatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
+        <line x1="0" y1="0" x2="0" y2="9" stroke="var(--wm-line)" stroke-width="1.6" />
+      </pattern>
+    </defs>
+
+    <g fill="none" stroke="var(--wm-panel)" stroke-width="3">
+      <polygon points="18,18 420,18 370,295 18,295" />
+      <polygon points="442,18 1182,18 1182,255 398,255" />
+      <polygon points="18,318 364,318 318,802 18,802" />
+      <polygon points="386,278 830,278 784,548 340,548" />
+      <polygon points="852,278 1182,278 1182,585 806,585" />
+      <polygon points="340,570 780,570 742,802 318,802" />
+      <polygon points="802,606 1182,606 1182,802 764,802" />
+    </g>
+
+    <polygon points="852,278 1182,278 1182,585 806,585" fill="url(#bgHalftoneRuby)" />
+    <polygon points="18,18 420,18 370,295 18,295" fill="url(#bgHalftoneGold)" />
+    <polygon points="18,540 342,540 318,802 18,802" fill="url(#bgHatch)" />
+    <polygon points="386,278 830,278 784,548 340,548" fill="var(--wm-fill)" />
+
+    <g stroke="var(--wm-line)" stroke-width="1.8" stroke-linecap="round">
+      <line x1="0" y1="0" x2="350" y2="120" />
+      <line x1="0" y1="0" x2="290" y2="210" />
+      <line x1="0" y1="0" x2="210" y2="280" />
+      <line x1="0" y1="0" x2="115" y2="330" />
+      <line x1="1200" y1="0" x2="860" y2="110" />
+      <line x1="1200" y1="0" x2="920" y2="195" />
+      <line x1="1200" y1="820" x2="870" y2="710" />
+      <line x1="1200" y1="820" x2="935" y2="625" />
+      <line x1="1200" y1="820" x2="1030" y2="555" />
+    </g>
+
+    <g transform="translate(150 455) rotate(-10)" fill="none" stroke="var(--wm-ruby)" stroke-width="2.6">
+      <polygon points="0,-82 22,-44 66,-68 50,-28 102,-24 60,4 96,38 50,32 58,74 18,46 -8,82 -26,44 -70,68 -52,28 -102,22 -60,-4 -92,-40 -48,-32 -56,-72 -18,-44" />
+      <text x="0" y="13" text-anchor="middle" fill="var(--wm-ruby)" stroke="none" font-family="Oswald, sans-serif" font-size="38" font-weight="700" font-style="italic" letter-spacing="2">POW!</text>
+    </g>
+
+    <g transform="translate(925 80) rotate(5)" fill="none" stroke="var(--wm-gold)" stroke-width="2.6">
+      <path d="M26,0 H206 C224,0 234,14 234,34 C234,54 224,68 206,68 H82 L44,100 L54,68 H26 C8,68 -2,54 -2,34 C-2,14 8,0 26,0 Z" />
+      <text x="115" y="42" text-anchor="middle" fill="var(--wm-gold)" stroke="none" font-family="Oswald, sans-serif" font-size="25" font-weight="700" font-style="italic" letter-spacing="1.5">NOIR • #01</text>
+    </g>
+
+    <polygon points="145,620 96,698 134,698 112,774 188,676 146,676" fill="none" stroke="var(--wm-gold)" stroke-width="2.6" />
+    <text x="1055" y="758" text-anchor="middle" fill="var(--wm-ruby)" font-family="Oswald, sans-serif" font-size="92" font-weight="700" font-style="italic" transform="rotate(-8 1055 758)">ZAP!</text>
+  </svg>
+
+  <div class="page-content">
+    <!-- Top Bar -->
+    <header class="mx-auto mb-3 flex max-w-5xl flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-block h-3.5 w-3.5 rotate-45 border border-white" style="background: var(--ruby);"></span>
+        <span class="f-display text-lg font-extrabold tracking-tight">comic-readme-kit</span>
+        <span class="f-mono rounded border px-2 py-0.5 text-[11px] font-bold" style="border-color: var(--gold); color: var(--gold); background: rgba(13,12,18,0.85);">SVG COMIC KIT</span>
+      </div>
+      <button id="themeBtn" type="button" class="noir-btn px-3 py-1.5 text-xs">
+        Mode Terang
+      </button>
+    </header>
+
+    <main class="mx-auto max-w-5xl space-y-8">
+
+      <!-- README HEADER: WIDE COMIC CLOUD BANNER (Safe text margins — zero clipping!) -->
+      <section aria-label="Comic Cloud README Banner">
+        <svg viewBox="0 0 880 266" class="block h-auto w-full" style="filter: drop-shadow(0 8px 18px rgba(0,0,0,0.22));" role="img" aria-label="README Cloud Banner Obsidian Ruby dengan Laba-Laba Berjalan">
+          <defs>
+            <linearGradient id="hdrGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#191526" />
+              <stop offset="52%" stop-color="#0E0D15" />
+              <stop offset="100%" stop-color="#22101A" />
+            </linearGradient>
+            <pattern id="rubyDots" width="9" height="9" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1.45" fill="#E63946" opacity="0.28" />
+            </pattern>
+            <pattern id="goldDots" width="10" height="10" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1.2" fill="#F4B942" opacity="0.22" />
+            </pattern>
+            <path id="cloudBannerPath" d="M 105,46 C 122,12 184,8 214,32 C 244,6 318,4 352,28 C 390,4 476,4 514,28 C 550,4 624,6 654,32 C 686,10 752,14 774,46 C 824,42 862,76 854,118 C 868,154 838,202 788,202 C 764,230 698,234 664,214 C 628,236 554,236 516,216 C 476,238 394,238 356,216 C 318,236 244,236 208,214 C 172,234 108,230 84,200 C 36,200 12,156 26,118 C 16,78 54,42 105,46 Z" />
+            <clipPath id="cloudClip">
+              <use href="#cloudBannerPath" />
+            </clipPath>
+          </defs>
+
+          <!-- Trailing Comic Thought Bubbles -->
+          <circle cx="96" cy="244" r="11" fill="#0E0D15" stroke="#E63946" stroke-width="3" />
+          <circle cx="64" cy="253" r="7" fill="#F4B942" stroke="#0B0B10" stroke-width="2.4" />
+          <circle cx="44" cy="258" r="4" fill="#E63946" stroke="#0B0B10" stroke-width="1.8" />
+
+          <!-- Hard Comic Offset Cloud Shadow -->
+          <use href="#cloudBannerPath" fill="#E63946" transform="translate(8 8)" />
+
+          <!-- Clipped Cloud Interior -->
+          <g clip-path="url(#cloudClip)">
+            <rect width="880" height="266" fill="url(#hdrGrad)" />
+
+            <!-- Translucent Comic Panels & Speedlines inside Cloud -->
+            <polygon points="410,0 625,0 590,185 375,185" fill="url(#goldDots)" stroke="#F4B942" stroke-opacity="0.24" stroke-width="2" />
+            <polygon points="638,0 880,0 880,185 602,185" fill="url(#rubyDots)" stroke="#E63946" stroke-opacity="0.32" stroke-width="2" />
+            <g stroke="#F4B942" stroke-opacity="0.22" stroke-width="1.5">
+              <line x1="860" y1="115" x2="555" y2="28" />
+              <line x1="860" y1="115" x2="530" y2="82" />
+              <line x1="860" y1="115" x2="545" y2="142" />
+              <line x1="860" y1="115" x2="600" y2="180" />
+            </g>
+            <text x="605" y="152" fill="#E63946" opacity="0.16" font-family="Oswald, sans-serif" font-size="92" font-weight="700" font-style="italic" letter-spacing="3">NOIR</text>
+
+            <!-- Crisp Corner Web (README Signature Only) -->
+            <g stroke="#FFFFFF" fill="none" opacity="0.58">
+              <line x1="852" y1="42" x2="690" y2="42" stroke-width="1.4" />
+              <line x1="852" y1="42" x2="714" y2="94" stroke-width="1.4" />
+              <line x1="852" y1="42" x2="754" y2="146" stroke-width="1.4" />
+              <line x1="852" y1="42" x2="808" y2="184" stroke-width="1.4" />
+              <path d="M808,42 Q814,60 828,74 Q839,82 852,85" stroke-width="1.2" />
+              <path d="M762,42 Q772,78 800,104 Q826,126 852,132" stroke-width="1.2" />
+              <path d="M716,42 Q732,96 772,134 Q810,166 852,176" stroke-width="1.15" stroke-dasharray="4 3" />
+            </g>
+            <circle cx="800" cy="104" r="3.2" fill="#E63946" />
+            <circle cx="762" cy="56" r="2.2" fill="#F4B942" />
+
+            <!-- Issue Badge (Safe Left Margin x=106) -->
+            <rect x="106" y="48" width="134" height="24" fill="#E63946" stroke="#F4B942" stroke-width="1.8" />
+            <text x="173" y="64" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="0.8">ISSUE #01 • NOIR</text>
+
+            <!-- Title & Short Subtitle (Safe Left Margin x=106) -->
+            <text x="106" y="120" fill="#FFFFFF" font-family="Bricolage Grotesque, sans-serif" font-size="44" font-weight="800" letter-spacing="-1">COMIC README KIT</text>
+            <text x="106" y="146" fill="#DDD8E8" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="600">
+              Kumpulan aset SVG bergaya komik polos siap edit, panduan font, &amp; preset animasi CSS.
+            </text>
+
+            <!-- Walking Spider Track inside Cloud -->
+            <line x1="20" y1="180" x2="860" y2="180" stroke="#E63946" stroke-width="2.6" />
+            <!-- Safe bottom caption well inside cloud scallops (x=124, y=202) -->
+            <text x="124" y="202" fill="#F4B942" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" letter-spacing="0.6">BEN-DAY HALFTONE • SPEEDLINES • 100% LOKAL SVG</text>
+
+            <!-- Walking Spider (README Signature Only) -->
+            <g class="spider-crawl">
+              <g transform="translate(0 170)">
+                <g class="spider-body-bob">
+                  <g class="legs-a" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9,2 L17,-5 L22,9" />
+                    <path d="M2,2 L5,-6 L9,9" />
+                    <path d="M-8,2 L-14,-5 L-18,9" />
+                    <path d="M-2,2 L-5,-5 L-8,9" />
+                  </g>
+                  <g class="legs-b" fill="none" stroke="#F4B942" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6,3 L12,-4 L16,9" />
+                    <path d="M-1,3 L1,-4 L3,9" />
+                    <path d="M-6,3 L-10,-4 L-13,9" />
+                    <path d="M-11,2 L-18,-3 L-22,9" />
+                  </g>
+                  <ellipse cx="-8" cy="-1" rx="9.2" ry="6.6" fill="#0B0B10" stroke="#FFFFFF" stroke-width="1.4" />
+                  <polygon points="-11,-1 -7,-3.8 -3,-1 -7,1.8" fill="#E63946" />
+                  <circle cx="5.2" cy="-1" r="5.2" fill="#0B0B10" stroke="#FFFFFF" stroke-width="1.4" />
+                  <circle cx="8.2" cy="-2.4" r="1.6" fill="#E63946" />
+                  <circle cx="7.5" cy="0.8" r="1.1" fill="#F4B942" />
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- Crisp Comic Ink Cloud Outline -->
+          <use href="#cloudBannerPath" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round" />
+          <use href="#cloudBannerPath" fill="none" stroke="#0B0B10" stroke-width="1.4" stroke-linejoin="round" />
+        </svg>
+      </section>
+
+      <!-- 1. 18 TEMPLATE ASSET KOMIK POLOS (BENTUK PANEL BERAGAM) -->
+      <section class="space-y-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="f-display text-lg font-extrabold">1. Template Asset Komik (Polos)</h2>
+          <span class="f-mono text-xs font-bold" style="color: var(--gold-text);">Header, balon teks, panel, roadmap, stack, sampai footer</span>
+        </div>
+
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+          <!-- 01. Cover Banner -->
+          <article class="c-wrap shape-slant-l">
+            <div class="c-outer">
+              <div class="c-inner">
+                <div class="noir-bar flex items-center justify-between px-4 py-2 text-xs font-bold">
+                  <span class="f-mono">01 • cover-banner.svg</span>
+                  <button type="button" class="copy-btn noir-pill" data-snippet='<img src="./assets/cover-banner.svg" alt="Comic Cover" />'>Copy</button>
+                </div>
+                <div class="flex flex-1 items-center justify-center p-4">
+                  <svg viewBox="0 0 264 114" class="h-auto w-full" role="img" aria-label="Comic Cover Banner">
+                    <defs>
+                      <pattern id="dots01" width="6" height="6" patternUnits="userSpaceOnUse">
+                        <circle cx="2" cy="2" r="1.15" fill="#E63946" opacity="0.34" />
+                      </pattern>
+                      <clipPath id="clip01">
+                        <rect x="4" y="4" width="250" height="100" />
+                      </clipPath>
+                    </defs>
+                    <rect x="9" y="9" width="250" height="100" fill="#E63946" />
+                    <g clip-path="url(#clip01)">
+                      <rect x="4" y="4" width="250" height="100" fill="#0E0E14" />
+                      <rect x="130" y="4" width="124" height="100" fill="url(#dots01)" />
+                      <g stroke="#F4B942" stroke-width="1.3" opacity="0.52">
+                        <line x1="254" y1="14" x2="188" y2="30" />
+                        <line x1="254" y1="30" x2="202" y2="40" />
+                        <line x1="254" y1="54" x2="192" y2="54" />
+                        <line x1="254" y1="76" x2="198" y2="68" />
+                        <line x1="254" y1="94" x2="180" y2="78" />
+                      </g>
+                      <rect x="4" y="4" width="46" height="44" fill="#F4B942" stroke="#0B0B10" stroke-width="2" />
+                      <line x1="4" y1="22" x2="50" y2="22" stroke="#0B0B10" stroke-width="1.6" />
+                      <text x="27" y="16" text-anchor="middle" fill="#0B0B10" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">VOL.1</text>
+                      <text x="27" y="41" text-anchor="middle" fill="#E63946" font-family="Oswald, sans-serif" font-size="18" font-weight="700">#01</text>
+                      <text x="62" y="47" fill="#E63946" font-family="Oswald, sans-serif" font-size="27" font-weight="700" font-style="italic" transform="translate(2.5 2.5)">YOUR TITLE</text>
+                      <text x="62" y="47" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="27" font-weight="700" font-style="italic">YOUR TITLE</text>
+                      <polygon points="16,66 196,66 188,88 16,88" fill="#E63946" stroke="#FFFFFF" stroke-width="1.5" />
+                      <text x="26" y="81" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">SUBTITLE / TAGLINE DI SINI</text>
+                    </g>
+                    <rect x="4" y="4" width="250" height="100" fill="none" stroke="#FFFFFF" stroke-width="2.6" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02. SFX Burst -->
+          <article class="c-wrap shape-chamfer">
+            <div class="c-outer">
+              <div class="c-inner">
+                <div class="noir-bar flex items-center justify-between px-5 py-2 text-xs font-bold">
+                  <span class="f-mono">02 • sfx-burst.svg</span>
+                  <button type="button" class="copy-btn noir-pill" data-snippet='<img src="./assets/sfx-burst.svg" alt="Comic SFX" />'>Copy</button>
+                </div>
+                <div class="flex flex-1 items-center justify-center p-4">
+                  <svg viewBox="0 0 180 124" class="h-28 w-auto" role="img" aria-label="Comic SFX Starburst">
+                    <defs>
+                      <pattern id="dots02" width="5" height="5" patternUnits="userSpaceOnUse">
+                        <circle cx="2" cy="2" r="1" fill="#0B0B10" opacity="0.24" />
+                      </pattern>
+                    </defs>
+                    <g transform="translate(90 62)">
+                      <g class="t-tilt">
+                        <g stroke="#F4B942" stroke-width="2" stroke-linecap="round">
+                          <line x1="-74" y1="-26" x2="-62" y2="-20" />
+                          <line x1="74" y1="-24" x2="62" y2="-18" />
+                          <line x1="68" y1="28" x2="56" y2="20" />
+                          <line x1="-68" y1="30" x2="-56" y2="22" />
+                        </g>
+                        <polygon points="0,-52 14,-28 42,-44 34,-18 68,-16 42,2 64,24 34,20 40,46 12,30 -4,52 -16,28 -44,44 -34,18 -68,14 -40,-2 -62,-26 -32,-20 -38,-46 -12,-28" fill="#F4B942" transform="translate(4 4)" />
+                        <polygon points="0,-52 14,-28 42,-44 34,-18 68,-16 42,2 64,24 34,20 40,46 12,30 -4,52 -16,28 -44,44 -34,18 -68,14 -40,-2 -62,-26 -32,-20 -38,-46 -12,-28" fill="#E63946" stroke="#0B0B10" stroke-width="2.8" stroke-linejoin="miter" />
+                        <polygon points="0,-52 14,-28 42,-44 34,-18 68,-16 42,2 64,24 34,20 40,46 12,30 -4,52 -16,28 -44,44 -34,18 -68,14 -40,-2 -62,-26 -32,-20 -38,-46 -12,-28" fill="url(#dots02)" />
+                        <text x="2" y="9" text-anchor="middle" fill="#0B0B10" font-family="Oswald, sans-serif" font-size="25" font-weight="700" font-style="italic" letter-spacing="1">NEW!</text>
+                        <text x="0" y="7" text-anchor="middle" fill="#FFFFFF" stroke="#0B0B10" stroke-width="1.2" font-family="Oswald, sans-serif" font-size="25" font-weight="700" font-style="italic" letter-spacing="1">NEW!</text>
+                      </g>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03. Speech Bubble -->
+          <article class="c-wrap shape-speech">
+            <div class="c-outer">
+              <div class="c-inner">
+                <div class="noir-bar flex items-center justify-between px-3.5 py-2 text-xs font-bold">
+                  <span class="f-mono">03 • speech-bubble.svg</span>
+                  <button type="button" class="copy-btn noir-pill" data-snippet='<img src="./assets/speech-bubble.svg" alt="Speech Bubble" />'>Copy</button>
+                </div>
+                <div class="c-body flex flex-1 items-center justify-center p-4">
+                  <svg viewBox="0 0 244 120" class="h-28 w-auto" role="img" aria-label="Comic Speech Bubble">
+                    <defs>
+                      <pattern id="dots03" width="5" height="5" patternUnits="userSpaceOnUse">
+                        <circle cx="2" cy="2" r="1.25" fill="#E63946" />
+                      </pattern>
+                    </defs>
+                    <path d="M40,14 H204 C224,14 234,28 234,48 C234,68 224,82 204,82 H90 L52,110 L62,82 H40 C20,82 10,68 10,48 C10,28 20,14 40,14 Z" fill="url(#dots03)" transform="translate(6 6)" />
+                    <path d="M40,14 H204 C224,14 234,28 234,48 C234,68 224,82 204,82 H90 L52,110 L62,82 H40 C20,82 10,68 10,48 C10,28 20,14 40,14 Z" fill="#FFFFFF" stroke="#0B0B10" stroke-width="3" stroke-linejoin="round" />
+                    <path d="M26,30 Q34,22 48,22" fill="none" stroke="#E63946" stroke-width="2.4" stroke-linecap="round" />
+                    <text x="122" y="45" text-anchor="middle" fill="#0B0B10" font-family="Oswald, sans-serif" font-size="17" font-weight="700" letter-spacing="0.4">HI, I'M [NAME]!</text>
+                    <text x="122" y="64" text-anchor="middle" fill="#4A4854" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700">Short bio / tagline here.</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04. Shout Bubble -->
+          <article class="c-wrap shape-tilt-cut">
+            <div class="c-outer">
+              <div class="c-inner">
+                <div class="noir-bar flex items-center justify-between px-4 pb-2 pt-3 text-xs font-bold">
+                  <span class="f-mono">04 • shout-bubble.svg</span>
+                  <button type="button" class="copy-btn noir-pill" data-snippet='<img src="./assets/shout-bubble.svg" alt="Shout Bubble" />'>Copy</button>
+                </div>
+                <div class="flex flex-1 items-center justify-center p-4">
+                  <svg viewBox="0 0 244 122" class="h-28 w-auto" role="img" aria-label="Comic Shout Bubble">
+                    <g class="t-bounce">
+                      <polygon points="34,24 62,12 88,22 122,8 156,22 186,12 208,28 234,34 218,58 234,82 206,86 196,104 164,90 130,104 102,90 66,112 72,88 34,92 40,72 12,62 34,46 18,28" fill="#E63946" transform="translate(4 4)" />
+                      <polygon points="34,24 62,12 88,22 122,8 156,22 186,12 208,28 234,34 218,58 234,82 206,86 196,104 164,90 130,104 102,90 66,112 72,88 34,92 40,72 12,62 34,46 18,28" fill="#FFFFFF" stroke="#0B0B10" stroke-width="2.8" stroke-linejoin="miter" />
+                      <text x="124" y="54" text-anchor="middle" fill="#E63946" font-family="Oswald, sans-serif" font-size="18" font-weight="700" font-style="italic" letter-spacing="0.5">CHECK THIS OUT!</text>
+                      <text x="124" y="72" text-anchor="middle" fill="#0B0B10" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">PINNED PROJECT</text>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 05. Thought Cloud -->
+          <article class="shape-cloud-card">
+            <div class="cloud-shell">
+              <div class="noir-bar flex items-center justify-between px-6 py-2.5 text-xs font-bold">
+                <span class="f-mono">05 • thought-cloud.svg</span>
+                <button type="button" class="copy-btn noir-pill" data-snippet='<img src="./assets/thought-cloud.svg" alt="Thought Cloud" />'>Copy</button>
+              </div>
+              <div class="flex flex-1 items-center justify-center p-4">
+                <svg viewBox="0 0 244 122" class="h-28 w-auto" role="img" aria-label="Comic Thought Cloud">
+                  <circle cx="52" cy="109" r="5" fill="#F4B942" stroke="#0B0B10" stroke-width="2.2" />
+                  <circle cx="68" cy="96" r="7.5" fill="#FFFFFF" stroke="#0B0B10" stroke-width="2.4" />
+                  <path d="M62,78 C42,78 30,66 34,52 C24,42 32,22 52,24 C60,10 86,8 100,18 C114,6 146,8 158,20 C176,12 202,20 204,38 C222,42 224,66 206,74 C202,86 180,90 166,82 C152,92 126,90 114,82 C98,90 74,88 62,78 Z" fill="#F4B942" transform="translate(4 4)" />
+                  <path d="M62,78 C42,78 30,66 34,52 C24,42 32,22 52,24 C60,10 86,8 100,18 C114,6 146,8 158,20 C176,12 202,20 204,38 C222,42 224,66 206,74 C202,86 180,90 166,82 C152,92 126,90 114,82 C98,90 74,88 62,78 Z" fill="#FFFFFF" stroke="#0B0B10" stroke-width="2.8" stroke-linejoin="round" />
+                  <text x="124" y="47" text-anchor="middle" fill="#0B0B10" font-family="Bricolage Grotesque, sans-serif" font-size="12.5" font-weight="800">CURRENTLY BUILDING</text>
+                  <text x="124" y="64" text-anchor="middle" fill="#4A4854" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="600">Something cool in 2026...</text>
+                </svg>
+              </div>
+            </div>
+            <span class="cloud-dot-1" aria-hidden="true"></span>
+            <span class="cloud-dot-2" aria-hidden="true"></span>
+          </article>
+
+          <!-- 06. Caption Box -->
+          <article class="c-wrap shape-ticket">
+            <div class="c-outer">
+              <div class="c-inner">
+                <div class="noir-bar flex items-center justify-between px-5 py-2 text-xs font-bold">
+                  <span class="f-mono">06 • caption-box.svg</span>
+                  <button type="button" class="copy-btn noir-pill" data-snippet='<img src="./assets/caption-box.svg" alt="Comic Caption" />'>Copy</button>
+                </div>
+                <div class="flex flex-1 items-center justify-center p-4">
+                  <svg viewBox="0 0 244 108" class="h-28 w-auto" role="img" aria-label="Comic Narrator Caption Box">
+                    <defs>
+                      <pattern id="hatch06" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                        <line x1="0" y1="0" x2="0" y2="6" stroke="#0B0B10" stroke-width="1.6" opacity="0.32" />
+                      </pattern>
+                    </defs>
+                    <g class="t-swing">
+                      <rect x="14" y="18" width="214" height="74" fill="#000000" transform="translate(5 5)" />
+                      <rect x="14" y="18" width="214" height="74" fill="#F4B942" stroke="#0B0B10" stroke-width="3" />
+                      <rect x="196" y="19" width="31" height="72" fill="url(#hatch06)" />
+                      <rect x="22" y="9" width="96" height="19" fill="#E63946" stroke="#0B0B10" stroke-width="2.2" />
+                      <text x="70" y="22" text-anchor="middle" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="11" font-weight="700" font-style="italic" letter-spacing="0.8">MEANWHILE...</text>
+                      <text x="26" y="52" fill="#0B0B10" font-family="Bricolage Grotesque, sans-serif" font-size="13.5" font-weight="800">About This Repo</text>
+                      <text x="26" y="70" fill="#1F1E26" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">Tulis ringkasan singkatmu di sini.</text>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 07. 3-Panel Comic Strip -->
+          <article class="c-wrap shape-slant-r">
+            <div class="c-outer">
+              <div class="c-inner">
+                <div class="noir-bar flex items-center justify-between px-4 py-2 text-xs font-bold">
+                  <span class="f-mono">07 • panel-strip.svg</span>
+                  <button type="button" class="copy-btn noir-pill" data-snippet='<img src="./assets/panel-strip.svg" alt="Comic Panel Strip" />'>Copy</button>
+                </div>
+                <div class="flex flex-1 items-center justify-center p-4">
+                  <svg viewBox="0 0 256 102" class="h-24 w-full" role="img" aria-label="3-Panel Comic Strip">
+                    <defs>
+                      <pattern id="dots07" width="5" height="5" patternUnits="userSpaceOnUse">
+                        <circle cx="2" cy="2" r="1" fill="#FFFFFF" opacity="0.2" />
+                      </pattern>
+                    </defs>
+                    <rect x="2" y="4" width="252" height="94" fill="#FFFFFF" stroke="#0B0B10" stroke-width="2.5" />
+                    <polygon points="8,10 86,10 74,92 8,92" fill="#0E0E14" stroke="#0B0B10" stroke-width="2.2" />
+                    <text x="20" y="34" fill="#F4B942" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">01/PROJ</text>
+                    <text x="20" y="68" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="25" font-weight="700" font-style="italic">12+</text>
+                    <polygon points="94,10 172,10 160,92 82,92" fill="#E63946" stroke="#0B0B10" stroke-width="2.2" />
+                    <polygon points="94,10 172,10 160,92 82,92" fill="url(#dots07)" />
+                    <text x="102" y="34" fill="#0B0B10" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">02/STACK</text>
+                    <text x="98" y="68" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="23" font-weight="700" font-style="italic">3D/AI</text>
+                    <polygon points="180,10 248,10 248,92 168,92" fill="#F4B942" stroke="#0B0B10" stroke-width="2.2" />
+                    <text x="184" y="34" fill="#0B0B10" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">03/STATUS</text>
+                    <text x="182" y="68" fill="#0B0B10" font-family="Oswald, sans-serif" font-size="23" font-weight="700" font-style="italic">OPEN</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 08. Power Meter -->
+          <article class="c-wrap shape-chamfer">
+            <div class="c-outer">
+              <div class="c-inner">
+                <div class="noir-bar flex items-center justify-between px-5 py-2 text-xs font-bold">
+                  <span class="f-mono">08 • power-meter.svg</span>
+                  <button type="button" class="copy-btn noir-pill" data-snippet='<img src="./assets/power-meter.svg" alt="Power Meter" />'>Copy</button>
+                </div>
+                <div class="flex flex-1 items-center justify-center p-4">
+                  <svg viewBox="0 0 248 92" class="h-24 w-full" role="img" aria-label="Comic Power Meter">
+                    <polygon points="22,12 10,32 19,32 15,48 31,26 21,26" fill="#F4B942" stroke="#0B0B10" stroke-width="1.8" stroke-linejoin="round" />
+                    <text x="38" y="30" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="16" font-weight="700" font-style="italic" letter-spacing="0.6">POWER LEVEL : JS</text>
+                    <text x="236" y="30" text-anchor="end" fill="#F4B942" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">85%</text>
+                    <g transform="translate(18 42) skewX(-16)">
+                      <rect x="0" y="0" width="214" height="24" fill="#0B0B10" stroke="#FFFFFF" stroke-width="2.2" />
+                      <rect x="5" y="4" width="28" height="16" fill="#E63946" />
+                      <rect x="38" y="4" width="28" height="16" fill="#E63946" />
+                      <rect x="71" y="4" width="28" height="16" fill="#E63946" />
+                      <rect x="104" y="4" width="28" height="16" fill="#F4B942" />
+                      <rect x="137" y="4" width="28" height="16" fill="#F4B942" class="t-seg" />
+                      <rect x="170" y="4" width="28" height="16" fill="#232330" />
+                    </g>
+                    <text x="16" y="83" fill="#B5B2C2" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">SKILL / EXP BAR — EDITABLE</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 09. Action Divider -->
+          <article class="shape-cloud-card">
+            <div class="cloud-shell">
+              <div class="noir-bar flex items-center justify-between px-6 py-2.5 text-xs font-bold">
+                <span class="f-mono">09 • action-divider.svg</span>
+                <button type="button" class="copy-btn noir-pill" data-snippet='<img src="./assets/action-divider.svg" alt="Action Divider" />'>Copy</button>
+              </div>
+              <div class="flex flex-1 items-center justify-center p-4">
+                <svg viewBox="0 0 250 66" class="h-16 w-full" role="img" aria-label="Comic Action Divider">
+                  <line x1="6" y1="26" x2="96" y2="26" stroke="#FFFFFF" stroke-width="2.4" />
+                  <line x1="20" y1="34" x2="90" y2="34" stroke="#E63946" stroke-width="1.8" />
+                  <line x1="154" y1="26" x2="244" y2="26" stroke="#FFFFFF" stroke-width="2.4" />
+                  <line x1="160" y1="34" x2="230" y2="34" stroke="#F4B942" stroke-width="1.8" />
+                  <g transform="translate(125 32)">
+                    <g class="t-pop">
+                      <polygon points="0,-24 8,-10 24,-14 14,0 24,14 8,10 0,24 -8,10 -24,14 -14,0 -24,-14 -8,-10" fill="#E63946" stroke="#FFFFFF" stroke-width="2" />
+                      <polygon points="2,-11 -6,1 0,1 -3,12 7,-1 1,-1" fill="#F4B942" stroke="#0B0B10" stroke-width="1" />
+                    </g>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <span class="cloud-dot-1" aria-hidden="true"></span>
+            <span class="cloud-dot-2" aria-hidden="true"></span>
+          </article>
+
+          <!-- 10. Comic CTA -->
+          <article class="c-wrap shape-speech">
+            <div class="c-outer">
+              <div class="c-inner">
+                <div class="noir-bar flex items-center justify-between px-3.5 py-2 text-xs font-bold">
+                  <span class="f-mono">10 • comic-cta.svg</span>
+                  <button type="button" class="copy-btn noir-pill" data-snippet='<img src="./assets/comic-cta.svg" alt="Comic CTA" />'>Copy</button>
+                </div>
+                <div class="c-body flex flex-1 items-center justify-center p-4">
+                  <svg viewBox="0 0 244 74" class="h-20 w-auto" role="img" aria-label="Comic Action CTA">
+                    <g stroke="#F4B942" stroke-width="2.2" stroke-linecap="round">
+                      <line x1="8" y1="24" x2="26" y2="24" />
+                      <line x1="2" y1="36" x2="22" y2="36" />
+                      <line x1="10" y1="48" x2="24" y2="48" />
+                    </g>
+                    <polygon points="40,14 234,14 222,58 28,58" fill="#F4B942" transform="translate(5 5)" />
+                    <polygon points="40,14 234,14 222,58 28,58" fill="#E63946" stroke="#FFFFFF" stroke-width="2.6" />
+                    <text x="52" y="42" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="18" font-weight="700" font-style="italic" letter-spacing="0.8">VIEW PORTFOLIO</text>
+                    <g class="t-arrow">
+                      <text x="192" y="43" fill="#F4B942" font-family="Oswald, sans-serif" font-size="21" font-weight="700">→</text>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 11. Comic Barcode -->
+          <article class="c-wrap shape-ticket">
+            <div class="c-outer">
+              <div class="c-inner">
+                <div class="noir-bar flex items-center justify-between px-5 py-2 text-xs font-bold">
+                  <span class="f-mono">11 • comic-barcode.svg</span>
+                  <button type="button" class="copy-btn noir-pill" data-snippet='<img src="./assets/comic-barcode.svg" alt="Comic Barcode" />'>Copy</button>
+                </div>
+                <div class="flex flex-1 items-center justify-center p-4">
+                  <svg viewBox="0 0 210 96" class="h-24 w-auto" role="img" aria-label="Comic Cover Barcode Box">
+                    <rect x="8" y="8" width="192" height="78" fill="#E63946" transform="translate(4 4)" />
+                    <rect x="8" y="8" width="192" height="78" fill="#FFFFFF" stroke="#0B0B10" stroke-width="2.8" />
+                    <rect x="8" y="8" width="60" height="78" fill="#F4B942" stroke="#0B0B10" stroke-width="2.2" />
+                    <line x1="8" y1="34" x2="68" y2="34" stroke="#0B0B10" stroke-width="1.8" />
+                    <text x="38" y="25" text-anchor="middle" fill="#0B0B10" font-family="Oswald, sans-serif" font-size="11" font-weight="700">DIRECT</text>
+                    <text x="38" y="54" text-anchor="middle" fill="#E63946" font-family="Oswald, sans-serif" font-size="16" font-weight="700">FREE</text>
+                    <text x="38" y="74" text-anchor="middle" fill="#0B0B10" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">MIT 2026</text>
+                    <text x="134" y="23" text-anchor="middle" fill="#0B0B10" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">OPEN SOURCE EDITION</text>
+                    <g fill="#0B0B10">
+                      <rect x="80" y="29" width="3" height="38" />
+                      <rect x="86" y="29" width="1.5" height="38" />
+                      <rect x="90" y="29" width="4" height="38" />
+                      <rect x="97" y="29" width="2" height="38" />
+                      <rect x="102" y="29" width="1.5" height="38" />
+                      <rect x="107" y="29" width="4.5" height="38" />
+                      <rect x="114" y="29" width="2" height="38" />
+                      <rect x="119" y="29" width="3.5" height="38" />
+                      <rect x="126" y="29" width="1.5" height="38" />
+                      <rect x="131" y="29" width="4" height="38" />
+                      <rect x="138" y="29" width="2" height="38" />
+                      <rect x="143" y="29" width="3" height="38" />
+                      <rect x="150" y="29" width="1.5" height="38" />
+                      <rect x="155" y="29" width="4.5" height="38" />
+                      <rect x="163" y="29" width="2" height="38" />
+                      <rect x="168" y="29" width="3.5" height="38" />
+                      <rect x="175" y="29" width="2" height="38" />
+                      <rect x="180" y="29" width="3.5" height="38" />
+                    </g>
+                    <text x="134" y="79" text-anchor="middle" fill="#0B0B10" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">00111 • @YOURNAME</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 12. Status Stamp -->
+          <article class="c-wrap shape-tilt-cut">
+            <div class="c-outer">
+              <div class="c-inner">
+                <div class="noir-bar flex items-center justify-between px-4 pb-2 pt-3 text-xs font-bold">
+                  <span class="f-mono">12 • status-stamp.svg</span>
+                  <button type="button" class="copy-btn noir-pill" data-snippet='<img src="./assets/status-stamp.svg" alt="Status Stamp" />'>Copy</button>
+                </div>
+                <div class="flex flex-1 items-center justify-center p-4">
+                  <svg viewBox="0 0 244 74" class="h-20 w-auto" role="img" aria-label="Comic Status Stamp">
+                    <defs>
+                      <pattern id="dots12" width="5" height="5" patternUnits="userSpaceOnUse">
+                        <circle cx="2" cy="2" r="1.1" fill="#2EC4B6" opacity="0.4" />
+                      </pattern>
+                    </defs>
+                    <g stroke="#F4B942" stroke-width="2" stroke-linecap="round">
+                      <line x1="218" y1="10" x2="226" y2="4" />
+                      <line x1="226" y1="20" x2="236" y2="18" />
+                      <line x1="222" y1="30" x2="232" y2="33" />
+                    </g>
+                    <polygon points="18,16 218,16 210,58 10,58" fill="#2EC4B6" transform="translate(4 4)" />
+                    <polygon points="18,16 218,16 210,58 10,58" fill="#0B0B10" stroke="#FFFFFF" stroke-width="2.4" />
+                    <polygon points="168,17 217,17 209,57 160,57" fill="url(#dots12)" />
+                    <circle cx="38" cy="37" r="6.5" fill="#2EC4B6" class="t-pulse" />
+                    <text x="56" y="42" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="16" font-weight="700" font-style="italic" letter-spacing="0.8">OPEN TO COLLAB</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 13. NEW: Comic Episode / Project Card -->
+          <article class="c-wrap shape-slant-l">
+            <div class="c-outer">
+              <div class="c-inner">
+                <div class="noir-bar flex items-center justify-between px-4 py-2 text-xs font-bold">
+                  <span class="f-mono">13 • episode-card.svg</span>
+                  <button type="button" class="copy-btn noir-pill" data-snippet='<img src="./assets/episode-card.svg" alt="Project Episode Card" />'>Copy</button>
+                </div>
+                <div class="flex flex-1 items-center justify-center p-4">
+                  <svg viewBox="0 0 256 108" class="h-24 w-full" role="img" aria-label="Comic Project Episode Card">
+                    <defs>
+                      <pattern id="dots13" width="5" height="5" patternUnits="userSpaceOnUse">
+                        <circle cx="2" cy="2" r="1.1" fill="#F4B942" opacity="0.32" />
+                      </pattern>
+                    </defs>
+                    <rect x="6" y="8" width="242" height="90" fill="#F4B942" transform="translate(4 4)" />
+                    <rect x="6" y="8" width="242" height="90" fill="#0E0E14" stroke="#FFFFFF" stroke-width="2.4" />
+                    <!-- Slanted Left Thumbnail Panel -->
+                    <polygon points="6,8 84,8 70,98 6,98" fill="#E63946" />
+                    <polygon points="6,8 84,8 70,98 6,98" fill="url(#dots13)" />
+                    <text x="38" y="44" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">EP.</text>
+                    <text x="38" y="72" text-anchor="middle" fill="#F4B942" font-family="Oswald, sans-serif" font-size="26" font-weight="700" font-style="italic">01</text>
+                    <!-- Right Project Meta -->
+                    <text x="94" y="34" fill="#F4B942" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">FEATURED REPO</text>
+                    <text x="94" y="58" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="20" font-weight="700" font-style="italic">PROJECT NAME</text>
+                    <text x="94" y="78" fill="#BEB9CA" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="600">Deskripsi 1 baris singkat di sini.</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 14. NEW: Comic Social Contact Strip -->
+          <article class="c-wrap shape-chamfer">
+            <div class="c-outer">
+              <div class="c-inner">
+                <div class="noir-bar flex items-center justify-between px-5 py-2 text-xs font-bold">
+                  <span class="f-mono">14 • social-strip.svg</span>
+                  <button type="button" class="copy-btn noir-pill" data-snippet='<img src="./assets/social-strip.svg" alt="Comic Social Links" />'>Copy</button>
+                </div>
+                <div class="flex flex-1 items-center justify-center p-4">
+                  <svg viewBox="0 0 256 70" class="h-16 w-full" role="img" aria-label="Comic Social Strip">
+                    <!-- Button 1 -->
+                    <polygon points="10,14 84,14 76,52 2,52" fill="#F4B942" transform="translate(3 3)" />
+                    <polygon points="10,14 84,14 76,52 2,52" fill="#0E0E14" stroke="#FFFFFF" stroke-width="2" />
+                    <text x="43" y="38" text-anchor="middle" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="13" font-weight="700" font-style="italic">GITHUB</text>
+                    <!-- Button 2 -->
+                    <polygon points="94,14 168,14 160,52 86,52" fill="#FFFFFF" transform="translate(3 3)" />
+                    <polygon points="94,14 168,14 160,52 86,52" fill="#E63946" stroke="#0B0B10" stroke-width="2" />
+                    <text x="127" y="38" text-anchor="middle" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="13" font-weight="700" font-style="italic">LINKEDIN</text>
+                    <!-- Button 3 -->
+                    <polygon points="178,14 250,14 242,52 170,52" fill="#E63946" transform="translate(3 3)" />
+                    <polygon points="178,14 250,14 242,52 170,52" fill="#F4B942" stroke="#0B0B10" stroke-width="2" />
+                    <text x="210" y="38" text-anchor="middle" fill="#0B0B10" font-family="Oswald, sans-serif" font-size="13" font-weight="700" font-style="italic">WEB</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 15. NEW: Comic Origin Story / Roadmap Strip -->
+          <article class="shape-cloud-card">
+            <div class="cloud-shell">
+              <div class="noir-bar flex items-center justify-between px-6 py-2.5 text-xs font-bold">
+                <span class="f-mono">15 • roadmap-arc.svg</span>
+                <button type="button" class="copy-btn noir-pill" data-snippet='<img src="./assets/roadmap-arc.svg" alt="Comic Roadmap" />'>Copy</button>
+              </div>
+              <div class="flex flex-1 items-center justify-center p-4">
+                <svg viewBox="0 0 256 84" class="h-20 w-full" role="img" aria-label="Comic Story Arc Roadmap">
+                  <line x1="24" y1="36" x2="232" y2="36" stroke="#F4B942" stroke-width="3" stroke-dasharray="6 4" />
+                  <!-- Node 1 -->
+                  <rect x="10" y="18" width="60" height="36" fill="#0E0E14" stroke="#FFFFFF" stroke-width="2" />
+                  <text x="40" y="34" text-anchor="middle" fill="#F4B942" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">ARC 01</text>
+                  <text x="40" y="47" text-anchor="middle" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="11" font-weight="700">LEARN</text>
+                  <!-- Node 2 -->
+                  <rect x="98" y="18" width="60" height="36" fill="#E63946" stroke="#FFFFFF" stroke-width="2" />
+                  <text x="128" y="34" text-anchor="middle" fill="#F4B942" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">ARC 02</text>
+                  <text x="128" y="47" text-anchor="middle" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="11" font-weight="700">BUILD</text>
+                  <!-- Node 3 -->
+                  <rect x="186" y="18" width="60" height="36" fill="#F4B942" stroke="#0B0B10" stroke-width="2" />
+                  <text x="216" y="34" text-anchor="middle" fill="#0B0B10" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">ARC 03</text>
+                  <text x="216" y="47" text-anchor="middle" fill="#E63946" font-family="Oswald, sans-serif" font-size="11" font-weight="700">SHIP!</text>
+                  <text x="128" y="72" text-anchor="middle" fill="#BEB9CA" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">TIMELINE / ROADMAP — EDITABLE</text>
+                </svg>
+              </div>
+            </div>
+            <span class="cloud-dot-1" aria-hidden="true"></span>
+            <span class="cloud-dot-2" aria-hidden="true"></span>
+          </article>
+
+          <!-- 16. NEW: Comic Tech Stack Badges -->
+          <article class="c-wrap shape-speech">
+            <div class="c-outer">
+              <div class="c-inner">
+                <div class="noir-bar flex items-center justify-between px-3.5 py-2 text-xs font-bold">
+                  <span class="f-mono">16 • stack-badges.svg</span>
+                  <button type="button" class="copy-btn noir-pill" data-snippet='<img src="./assets/stack-badges.svg" alt="Comic Stack Badges" />'>Copy</button>
+                </div>
+                <div class="c-body flex flex-1 items-center justify-center p-4">
+                  <svg viewBox="0 0 250 86" class="h-20 w-full" role="img" aria-label="Comic Tech Stack Badges">
+                    <!-- Row 1 -->
+                    <polygon points="14,10 116,10 110,38 8,38" fill="#E63946" stroke="#FFFFFF" stroke-width="2" />
+                    <text x="62" y="29" text-anchor="middle" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="13" font-weight="700" font-style="italic">THREE.JS</text>
+                    <polygon points="130,10 242,10 236,38 124,38" fill="#F4B942" stroke="#0B0B10" stroke-width="2" />
+                    <text x="183" y="29" text-anchor="middle" fill="#0B0B10" font-family="Oswald, sans-serif" font-size="13" font-weight="700" font-style="italic">PYTHON</text>
+                    <!-- Row 2 -->
+                    <polygon points="22,48 134,48 128,76 16,76" fill="#0E0E14" stroke="#2EC4B6" stroke-width="2" />
+                    <text x="75" y="67" text-anchor="middle" fill="#2EC4B6" font-family="Oswald, sans-serif" font-size="13" font-weight="700" font-style="italic">JAVASCRIPT</text>
+                    <polygon points="148,48 238,48 232,76 142,76" fill="#FFFFFF" stroke="#0B0B10" stroke-width="2" />
+                    <text x="190" y="67" text-anchor="middle" fill="#0B0B10" font-family="Oswald, sans-serif" font-size="13" font-weight="700" font-style="italic">SVG / CSS</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 17. NEW: Noir Comic Monologue / Quote Box -->
+          <article class="c-wrap shape-ticket">
+            <div class="c-outer">
+              <div class="c-inner">
+                <div class="noir-bar flex items-center justify-between px-5 py-2 text-xs font-bold">
+                  <span class="f-mono">17 • noir-quote.svg</span>
+                  <button type="button" class="copy-btn noir-pill" data-snippet='<img src="./assets/noir-quote.svg" alt="Noir Comic Quote" />'>Copy</button>
+                </div>
+                <div class="flex flex-1 items-center justify-center p-4">
+                  <svg viewBox="0 0 248 96" class="h-24 w-full" role="img" aria-label="Noir Comic Monologue Quote">
+                    <defs>
+                      <pattern id="dots17" width="6" height="6" patternUnits="userSpaceOnUse">
+                        <circle cx="2" cy="2" r="1.1" fill="#E63946" opacity="0.28" />
+                      </pattern>
+                    </defs>
+                    <rect x="6" y="6" width="234" height="82" fill="#E63946" transform="translate(4 4)" />
+                    <rect x="6" y="6" width="234" height="82" fill="#0E0E14" stroke="#FFFFFF" stroke-width="2.4" />
+                    <rect x="174" y="7" width="65" height="80" fill="url(#dots17)" />
+                    <rect x="6" y="6" width="7" height="82" fill="#F4B942" />
+                    <text x="24" y="34" fill="#E63946" font-family="Fraunces, serif" font-size="28" font-weight="700">“</text>
+                    <text x="42" y="42" fill="#FFFFFF" font-family="Fraunces, serif" font-size="13.5" font-weight="700" font-style="italic">Build small, ship often.</text>
+                    <text x="42" y="66" fill="#F4B942" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">— YOUR MOTTO / BIO</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 18. NEW: Classic "TO BE CONTINUED..." Comic Footer -->
+          <article class="c-wrap shape-tilt-cut">
+            <div class="c-outer">
+              <div class="c-inner">
+                <div class="noir-bar flex items-center justify-between px-4 pb-2 pt-3 text-xs font-bold">
+                  <span class="f-mono">18 • to-be-continued.svg</span>
+                  <button type="button" class="copy-btn noir-pill" data-snippet='<img src="./assets/to-be-continued.svg" alt="To Be Continued Footer" />'>Copy</button>
+                </div>
+                <div class="flex flex-1 items-center justify-center p-4">
+                  <svg viewBox="0 0 256 76" class="h-20 w-full" role="img" aria-label="To Be Continued Comic Footer">
+                    <!-- Classic Arrow Banner Shadow -->
+                    <polygon points="8,38 42,14 42,26 244,26 236,52 42,52 42,64" fill="#E63946" transform="translate(4 4)" />
+                    <!-- Main Arrow Banner -->
+                    <polygon points="8,38 42,14 42,26 244,26 236,52 42,52 42,64" fill="#F4B942" stroke="#0B0B10" stroke-width="2.6" stroke-linejoin="miter" />
+                    <text x="138" y="44" text-anchor="middle" fill="#0B0B10" font-family="Oswald, sans-serif" font-size="16" font-weight="700" font-style="italic" letter-spacing="0.8">TO BE CONTINUED...</text>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 19. Comic Terminal -->
+          <article class="c-wrap shape-slant-l">
+            <div class="c-outer">
+              <div class="c-inner">
+                <div class="noir-bar flex items-center justify-between px-4 py-2 text-xs font-bold">
+                  <span class="f-mono">19 • comic-terminal.svg</span>
+                  <button type="button" class="copy-btn noir-pill" data-snippet='<img src="./assets/comic-terminal.svg" alt="Comic Terminal" />'>Copy</button>
+                </div>
+                <div class="flex flex-1 items-center justify-center p-4">
+                  <div class="w-full max-w-[244px] border-2 border-[#FFFFFF] bg-[#0B0B10] shadow-[5px_5px_0_#E63946]">
+                    <div class="flex items-center justify-between border-b-2 border-[#FFFFFF] bg-[#1B1B24] px-2.5 py-1.5">
+                      <div class="flex gap-1.5">
+                        <span class="h-2.5 w-2.5 rounded-full border border-[#0B0B10] bg-[#E63946]"></span>
+                        <span class="h-2.5 w-2.5 rounded-full border border-[#0B0B10] bg-[#F4B942]"></span>
+                        <span class="h-2.5 w-2.5 rounded-full border border-[#0B0B10] bg-[#2EC4B6]"></span>
+                      </div>
+                      <span class="f-condensed text-[10px] font-bold italic tracking-wider text-[#F4B942]">SHELL // #01</span>
+                    </div>
+                    <div class="relative p-3" style="background-image: radial-gradient(rgba(230,57,70,0.22) 1px, transparent 1px); background-size: 7px 7px;">
+                      <div class="f-mono text-[10px] font-bold text-[#9E9AB0]">$ whoami</div>
+                      <div class="f-mono mt-1 flex items-center text-xs font-bold text-[#FFFFFF]">
+                        <span class="mr-1.5 text-[#E63946]">&gt;</span>
+                        <span class="t-type" style="max-width:150px;">comic-dev --ready</span>
+                        <span class="t-cursor ml-0.5 inline-block h-3.5 w-1.5 bg-[#F4B942]"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+
+        </div>
+      </section>
+
+      <!-- 2. JENIS FONT -->
+      <section class="space-y-3">
+        <div class="flex items-baseline justify-between">
+          <h2 class="f-display text-lg font-extrabold">2. Jenis Font</h2>
+          <span class="f-mono text-xs" style="color: var(--ink-soft);">Klik untuk copy</span>
+        </div>
+
+        <div class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
+          <div class="c-wrap shape-chamfer">
+            <div class="c-outer">
+              <button type="button" class="copy-btn c-inner w-full p-4 text-left" data-snippet="font-family: 'Oswald', sans-serif; font-style: italic;">
+                <div class="f-mono text-[10px] font-bold uppercase" style="color: var(--ruby);">Comic SFX / Judul</div>
+                <div class="f-condensed mt-1 text-2xl font-bold uppercase italic leading-tight">POW! #01</div>
+                <div class="mt-1 text-xs" style="color: var(--ink-soft);">Oswald Italic</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="c-wrap shape-slant-l">
+            <div class="c-outer">
+              <button type="button" class="copy-btn c-inner w-full p-4 text-left" data-snippet="font-family: 'Bricolage Grotesque', sans-serif;">
+                <div class="f-mono text-[10px] font-bold uppercase" style="color: var(--gold-text);">Display Bold</div>
+                <div class="f-display mt-1 text-2xl font-extrabold leading-tight">Aa Bb 12</div>
+                <div class="mt-1 text-xs" style="color: var(--ink-soft);">Bricolage Grotesque</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="c-wrap shape-ticket">
+            <div class="c-outer">
+              <button type="button" class="copy-btn c-inner w-full p-4 text-left" data-snippet="font-family: 'Fraunces', serif;">
+                <div class="f-mono text-[10px] font-bold uppercase" style="color: var(--ruby);">Editorial</div>
+                <div class="f-serif mt-1 text-2xl font-bold leading-tight">Aa Bb 12</div>
+                <div class="mt-1 text-xs" style="color: var(--ink-soft);">Fraunces</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="c-wrap shape-slant-r">
+            <div class="c-outer">
+              <button type="button" class="copy-btn c-inner w-full p-4 text-left" data-snippet="font-family: 'Space Grotesk', sans-serif;">
+                <div class="f-mono text-[10px] font-bold uppercase" style="color: var(--gold-text);">Balon Teks</div>
+                <div class="f-sans mt-1 text-2xl font-bold leading-tight">Aa Bb 12</div>
+                <div class="mt-1 text-xs" style="color: var(--ink-soft);">Space Grotesk</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="c-wrap shape-chamfer">
+            <div class="c-outer">
+              <button type="button" class="copy-btn c-inner w-full p-4 text-left" data-snippet="font-family: 'JetBrains Mono', monospace;">
+                <div class="f-mono text-[10px] font-bold uppercase" style="color: var(--teal);">Issue / Barcode</div>
+                <div class="f-mono mt-1 text-xl font-bold leading-tight">VOL_01()</div>
+                <div class="mt-1 text-xs" style="color: var(--ink-soft);">JetBrains Mono</div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. GAYA ANIMASI -->
+      <section class="space-y-3">
+        <div class="flex items-baseline justify-between">
+          <h2 class="f-display text-lg font-extrabold">3. Gaya Animasi</h2>
+          <span class="f-mono text-xs" style="color: var(--ink-soft);">Pure CSS @keyframes</span>
+        </div>
+
+        <div class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
+          <div class="c-wrap shape-slant-l">
+            <div class="c-outer">
+              <div class="c-inner items-center p-4">
+                <div class="flex h-16 items-center justify-center">
+                  <div class="t-tilt rounded-sm border-2 border-[#FFFFFF] bg-[#E63946] px-3 py-1 text-xs font-extrabold italic text-[#FFFFFF]">TILT</div>
+                </div>
+                <div class="f-mono mt-2 text-[11px] font-bold" style="color: var(--gold-text);">stepped-tilt</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="c-wrap shape-chamfer">
+            <div class="c-outer">
+              <div class="c-inner items-center p-4">
+                <div class="flex h-16 items-center justify-center">
+                  <div class="t-bounce rounded-sm border-2 border-[#0B0B10] bg-[#F4B942] px-3 py-1 text-xs font-extrabold italic text-[#0B0B10]">BOUNCE</div>
+                </div>
+                <div class="f-mono mt-2 text-[11px] font-bold" style="color: var(--gold-text);">stepped-bounce</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="c-wrap shape-ticket">
+            <div class="c-outer">
+              <div class="c-inner items-center p-4">
+                <div class="flex h-16 items-center justify-center">
+                  <div class="t-swing rounded-sm border-2 border-[#E63946] bg-[#FFFFFF] px-3 py-1 text-xs font-extrabold italic text-[#0B0B10]">SWING</div>
+                </div>
+                <div class="f-mono mt-2 text-[11px] font-bold" style="color: var(--gold-text);">pendulum-swing</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="c-wrap shape-slant-r">
+            <div class="c-outer">
+              <div class="c-inner items-center p-4">
+                <div class="flex h-16 w-full items-center justify-center">
+                  <div class="f-mono flex items-center rounded-sm border border-[#FFFFFF] bg-[#0B0B10] px-2.5 py-1 text-[11px] font-bold text-[#FFFFFF]">
+                    <span class="t-type" style="max-width:74px;">typing...</span>
+                    <span class="t-cursor ml-0.5 inline-block h-3 w-1.5 bg-[#E63946]"></span>
+                  </div>
+                </div>
+                <div class="f-mono mt-2 text-[11px] font-bold" style="color: var(--gold-text);">typewriter</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="c-wrap shape-chamfer">
+            <div class="c-outer">
+              <div class="c-inner items-center p-4">
+                <div class="flex h-16 items-center justify-center">
+                  <svg viewBox="0 0 88 56" class="h-12 w-auto" aria-hidden="true">
+                    <rect x="6" y="28" width="14" height="24" rx="1" fill="#E63946" class="t-vu1" />
+                    <rect x="26" y="20" width="14" height="32" rx="1" fill="#F4B942" class="t-vu2" />
+                    <rect x="46" y="30" width="14" height="22" rx="1" fill="#2EC4B6" class="t-vu3" />
+                    <rect x="66" y="18" width="14" height="34" rx="1" fill="#FFFFFF" class="t-vu4" />
+                  </svg>
+                </div>
+                <div class="f-mono mt-2 text-[11px] font-bold" style="color: var(--gold-text);">vu-bars</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast" class="toast">Disalin!</div>
+
+  <script>
+    const htmlEl = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const toast = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 1600);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Disalin!')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Disalin!');
+      } catch (e) {
+        showToast('Gagal menyalin');
+      }
+      document.body.removeChild(ta);
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const isLight = htmlEl.classList.toggle('light-mode');
+      themeBtn.textContent = isLight ? 'Mode Gelap' : 'Mode Terang';
+    });
+
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => copyText(btn.dataset.snippet));
+    });
+  </script>
+</body>
+</html>

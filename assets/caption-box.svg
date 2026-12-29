@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 244 108" role="img" aria-label="Comic Narrator Caption Box">
+  <style>
+    @keyframes animTilt { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+    @keyframes animSwing { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+    @keyframes animBounce { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4.5px); } }
+    @keyframes animPop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+    @keyframes animPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(1.28); } }
+    @keyframes animSlideArrow { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(5px); } }
+    @keyframes animBarSeg { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+    .t-tilt { transform-box: fill-box; transform-origin: center; animation: animTilt 1.8s steps(4) infinite; }
+    .t-swing { transform-box: fill-box; transform-origin: top center; animation: animSwing 2.2s steps(4) infinite; }
+    .t-bounce { animation: animBounce 1.4s steps(3) infinite; }
+    .t-pop { transform-box: fill-box; transform-origin: center; animation: animPop 1.6s steps(3) infinite; }
+    .t-pulse { transform-box: fill-box; transform-origin: center; animation: animPulse 1.3s steps(3) infinite; }
+    .t-arrow { animation: animSlideArrow 1.1s steps(3) infinite; }
+    .t-seg { animation: animBarSeg 1.2s steps(2) infinite; }
+  </style>
+                    <defs>
+                      <pattern id="hatch06" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                        <line x1="0" y1="0" x2="0" y2="6" stroke="#0B0B10" stroke-width="1.6" opacity="0.32" />
+                      </pattern>
+                    </defs>
+                    <g class="t-swing">
+                      <rect x="14" y="18" width="214" height="74" fill="#000000" transform="translate(5 5)" />
+                      <rect x="14" y="18" width="214" height="74" fill="#F4B942" stroke="#0B0B10" stroke-width="3" />
+                      <rect x="196" y="19" width="31" height="72" fill="url(#hatch06)" />
+                      <rect x="22" y="9" width="96" height="19" fill="#E63946" stroke="#0B0B10" stroke-width="2.2" />
+                      <text x="70" y="22" text-anchor="middle" fill="#FFFFFF" font-family="Oswald, sans-serif" font-size="11" font-weight="700" font-style="italic" letter-spacing="0.8">MEANWHILE...</text>
+                      <text x="26" y="52" fill="#0B0B10" font-family="Bricolage Grotesque, sans-serif" font-size="13.5" font-weight="800">About This Repo</text>
+                      <text x="26" y="70" fill="#1F1E26" font-family="Space Grotesk, sans-serif" font-size="10.5" font-weight="700">Tulis ringkasan singkatmu di sini.</text>
+                    </g>
+                  </svg>

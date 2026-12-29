@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 96" role="img" aria-label="Comic Cover Barcode Box">
+                    <rect x="8" y="8" width="192" height="78" fill="#E63946" transform="translate(4 4)" />
+                    <rect x="8" y="8" width="192" height="78" fill="#FFFFFF" stroke="#0B0B10" stroke-width="2.8" />
+                    <rect x="8" y="8" width="60" height="78" fill="#F4B942" stroke="#0B0B10" stroke-width="2.2" />
+                    <line x1="8" y1="34" x2="68" y2="34" stroke="#0B0B10" stroke-width="1.8" />
+                    <text x="38" y="25" text-anchor="middle" fill="#0B0B10" font-family="Oswald, sans-serif" font-size="11" font-weight="700">DIRECT</text>
+                    <text x="38" y="54" text-anchor="middle" fill="#E63946" font-family="Oswald, sans-serif" font-size="16" font-weight="700">FREE</text>
+                    <text x="38" y="74" text-anchor="middle" fill="#0B0B10" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">MIT 2026</text>
+                    <text x="134" y="23" text-anchor="middle" fill="#0B0B10" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700">OPEN SOURCE EDITION</text>
+                    <g fill="#0B0B10">
+                      <rect x="80" y="29" width="3" height="38" />
+                      <rect x="86" y="29" width="1.5" height="38" />
+                      <rect x="90" y="29" width="4" height="38" />
+                      <rect x="97" y="29" width="2" height="38" />
+                      <rect x="102" y="29" width="1.5" height="38" />
+                      <rect x="107" y="29" width="4.5" height="38" />
+                      <rect x="114" y="29" width="2" height="38" />
+                      <rect x="119" y="29" width="3.5" height="38" />
+                      <rect x="126" y="29" width="1.5" height="38" />
+                      <rect x="131" y="29" width="4" height="38" />
+                      <rect x="138" y="29" width="2" height="38" />
+                      <rect x="143" y="29" width="3" height="38" />
+                      <rect x="150" y="29" width="1.5" height="38" />
+                      <rect x="155" y="29" width="4.5" height="38" />
+                      <rect x="163" y="29" width="2" height="38" />
+                      <rect x="168" y="29" width="3.5" height="38" />
+                      <rect x="175" y="29" width="2" height="38" />
+                      <rect x="180" y="29" width="3.5" height="38" />
+                    </g>
+                    <text x="134" y="79" text-anchor="middle" fill="#0B0B10" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">00111 • @YOURNAME</text>
+                  </svg>

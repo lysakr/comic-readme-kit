@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 266 112" role="img" aria-label="Comic Terminal">
+  <style>
+    @keyframes typeReveal { 0%, 10% { width: 0px; } 55%, 88% { width: 175px; } 100% { width: 0px; } }
+    @keyframes blinkCur { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    .type-mask { animation: typeReveal 4.2s steps(18) infinite; }
+    .cur-blink { animation: blinkCur 0.85s steps(1) infinite; }
+  </style>
+  <defs>
+    <pattern id="termDots" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#E63946" opacity="0.24" />
+    </pattern>
+    <clipPath id="typeClip">
+      <rect class="type-mask" x="34" y="64" width="175" height="26" />
+    </clipPath>
+  </defs>
+  <!-- Hard Comic Ruby Offset Shadow -->
+  <rect x="10" y="10" width="248" height="94" fill="#E63946" />
+  <!-- Main Terminal Frame -->
+  <rect x="4" y="4" width="248" height="94" fill="#0B0B10" stroke="#FFFFFF" stroke-width="2.6" />
+  <!-- Top Bar -->
+  <rect x="4" y="4" width="248" height="26" fill="#1B1B24" stroke="#FFFFFF" stroke-width="2.2" />
+  <circle cx="20" cy="17" r="4.5" fill="#E63946" stroke="#0B0B10" stroke-width="1.4" />
+  <circle cx="34" cy="17" r="4.5" fill="#F4B942" stroke="#0B0B10" stroke-width="1.4" />
+  <circle cx="48" cy="17" r="4.5" fill="#2EC4B6" stroke="#0B0B10" stroke-width="1.4" />
+  <text x="238" y="21" text-anchor="end" fill="#F4B942" font-family="Oswald, sans-serif" font-size="11" font-weight="700" font-style="italic" letter-spacing="0.8">SHELL // #01</text>
+  <!-- Halftone Body -->
+  <rect x="6" y="31" width="244" height="65" fill="url(#termDots)" />
+  <text x="18" y="54" fill="#9E9AB0" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">$ whoami</text>
+  <text x="18" y="80" fill="#E63946" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">&gt;</text>
+  <g clip-path="url(#typeClip)">
+    <text x="34" y="80" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700">comic-dev --ready</text>
+  </g>
+  <rect class="cur-blink" x="212" y="68" width="7" height="14" fill="#F4B942" />
+</svg>
